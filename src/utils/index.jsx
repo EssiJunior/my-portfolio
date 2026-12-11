@@ -15,10 +15,11 @@ import {
   gpt3,
   expertLink,
   pythonCameroon,
-  photoJourneyLanding
+  photoJourneyLanding,
+  sosLD
 } from "../assets/projects";
 import { FaPython, FaPersonChalkboard,  FaNode, FaPhp, FaReact } from "react-icons/fa6";
-import { SiJavascript, SiNextdotjs, SiReact, SiGit, SiGithub, SiSwagger, SiThreedotjs, SiTailwindcss, SiReacthookform, SiExpress, SiFastapi, SiDjango, SiLaravel, SiMongodb, SiMysql, SiMongoose, SiRedux, SiI18Next, SiGitlab, SiVercel, SiCpanel, SiGithubactions, SiOvh, SiFilezilla, SiSass, SiElectron } from "react-icons/si";
+import { SiJavascript, SiNextdotjs, SiReact, SiGit, SiGithub, SiSwagger, SiThreedotjs, SiTailwindcss, SiReacthookform, SiExpress, SiFastapi, SiDjango, SiLaravel, SiMongodb, SiMysql, SiMongoose, SiRedux, SiI18Next, SiGitlab, SiVercel, SiCpanel, SiGithubactions, SiOvh, SiFilezilla, SiSass, SiElectron, SiClaude } from "react-icons/si";
 import { MdEngineering } from "react-icons/md";
 
 const toolsLibrary = {
@@ -173,6 +174,10 @@ const toolsLibrary = {
   backstopJS:{
     icon: null,
     label: "BackstopJS"
+  },
+  claude:{
+    icon: <SiClaude size={30}/>,
+    label: "Claude AI"
   }
 };
 
@@ -317,19 +322,6 @@ const experiences = (t) => [
   },
 ];
 
-
-// Tech icons
-
-// const react = {
-//   icon: <SiReact size={30}/>, 
-//   label: "ReactJS"
-// }
-// const next = {
-//   icon: <SiNextdotjs size={30}/>, 
-//   label: "FrontEnd"
-// }
-
-
 const projects = [
   {
     id: 1,
@@ -351,6 +343,27 @@ const projects = [
     code: "https://github.com/EssiJunior/my-portfolio.git",
     demo: "https://essijunior.com",
     image: portfolio,
+    inProgress: true,
+  },
+  {
+    id: 2,
+    name: "SOS Lost Documents",
+    description:
+      "This is SOS Lost Documents, a platform for managing lost documents. I used NextJS, TailwindCSS, Framer motion, ThreeJS, and other npm libraries for the UI. I utilized FastAPI, Python, and other libraries to develop and document Rest APIs. I deployed the site on Vercel which has a standalone CI/CD pipeline.",
+    tools: [
+      toolsLibrary.next,
+      toolsLibrary.tailwind,
+      toolsLibrary.framer,
+      toolsLibrary.vercel,
+      toolsLibrary.fastapi,
+      toolsLibrary.git,
+      toolsLibrary.github,
+      toolsLibrary.claude
+    ],
+    role: "Fullstack Developer",
+    code: "",
+    demo: "https://sos-ld.essijunior.com/",
+    image: sosLD,
     inProgress: true,
   },
   {
