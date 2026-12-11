@@ -19,6 +19,7 @@ import studentResultSystem from "./studentResultSystem.webp";
 import expertLink from "./expert-link.webp";
 import photoJourneyLanding from "./photo-journey-landing.webp";
 import sosLD from "./sos-ld.webp";
+import tebunahTraining from "./tebunah-training.webp";
 
 export {
     pythonCameroon,
@@ -41,5 +42,6 @@ export {
     studentResultSystem,
     expertLink,
     photoJourneyLanding,
+    tebunahTraining,
     sosLD
 };
