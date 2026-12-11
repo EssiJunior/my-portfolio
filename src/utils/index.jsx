@@ -16,7 +16,7 @@ import {
   expertLink,
   pythonCameroon,
   photoJourneyLanding,
-  sosLD
+  sosLD,
   tebunahTraining
 } from "../assets/projects";
 import { FaPython, FaPersonChalkboard,  FaNode, FaPhp, FaReact } from "react-icons/fa6";
