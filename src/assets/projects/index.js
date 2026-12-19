@@ -21,6 +21,7 @@ import photoJourneyLanding from "./photo-journey-landing.webp";
 import sosLD from "./sos-ld.webp";
 import tebunahTraining from "./tebunah-training.webp";
 import tebunahTech from "./tebunah-tech.webp";
+import shinnatini from "./shinnatini.webp";
 
 export {
     pythonCameroon,
@@ -45,5 +46,6 @@ export {
     photoJourneyLanding,
     tebunahTraining,
     tebunahTech,
+    shinnatini,
     sosLD
 };

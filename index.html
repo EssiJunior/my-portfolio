@@ -85,7 +85,9 @@
 <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <!-- defer: a plain script here blocks parsing, and the app's module script can't run until parsing ends.
+         Without it the whole app waited on this CDN (~6-10 s in Lighthouse). <lord-icon> elements upgrade once it loads. -->
+    <script src="https://cdn.lordicon.com/lordicon.js" defer></script>
 </body>
 
 </html>

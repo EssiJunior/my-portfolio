@@ -78,8 +78,7 @@ const Hero = memo(function Hero() {
         <div className="actions relative">
           <img
             src={profile}
-            alt="Hero image"
-            title="Hero image"
+            alt="Portrait of Essi Junior, full-stack developer"
             width="797"
             height="797"
             fetchPriority="high"

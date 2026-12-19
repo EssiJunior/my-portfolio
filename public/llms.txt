@@ -42,6 +42,7 @@ This file summarizes https://www.essijunior.com, his personal portfolio, for AI 
 - [Expert Link](https://expert-link-clwm.vercel.app/): platform connecting the experts of the Cameroon Life Word Mission. Next.js, FastAPI.
 - [Scoreify](https://scoreify.essijunior.com/): exam results management web app. React, FastAPI, MongoDB.
 - [Python Cameroon](https://pythoncameroon.org/): community website.
+- [Shinnatini](https://shinnatini.com/): website of a Cameroonian gospel artist (music, videos, concerts, bookings), bilingual French/English. Next.js, Tailwind CSS.
 - [Syneduc](https://syneduc.com/), [Flikart +](https://flikart.org), [Fly Travel Agency](https://flytravel.agency), [CARA](https://russiaafrica.org): client websites.
 
 The full list, with the stack of each project, is at https://www.essijunior.com/projects.

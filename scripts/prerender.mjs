@@ -72,8 +72,10 @@ async function renderRoute(browser, origin, route) {
   const page = await browser.newPage();
   try {
     await page.setViewport({ width: 1300, height: 900 });
-    await page.goto(origin + route, { waitUntil: 'networkidle2', timeout: 45000 });
+    // Not 'networkidle': some pages (e.g. /contact) keep requests open and never go idle.
+    await page.goto(origin + route, { waitUntil: 'load', timeout: 45000 });
     await page.waitForSelector('#root h1', { timeout: 20000 });
+    await page.waitForNetworkIdle({ idleTime: 500, timeout: 8000 }).catch(() => {});
     // Let Helmet flush its head tags and entry animations settle.
     await new Promise((r) => setTimeout(r, 1500));
     await page.evaluate(cleanDom);

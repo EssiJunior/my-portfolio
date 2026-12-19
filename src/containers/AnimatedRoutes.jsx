@@ -13,7 +13,9 @@ const Projects = lazy(() => import("@/pages/Projects"));
 const About = lazy(() => import("@/pages/About"));
 
 // CUSTOMIZED CONTAINERS
-const Layout = lazy(() => import("@/layouts/Layout"));
+// Imported eagerly: every page renders inside Layout, so lazy-loading it only added
+// one more round of chunk downloads before anything could appear.
+import Layout from "@/layouts/Layout";
 
 // COMPONENTS
 import PageLoader from "@/components/PageLoader";
