@@ -1,8 +1,17 @@
-# SPA fallback for Apache/cPanel: serve index.html for client-side routes.
-# Real files (assets, robots.txt, sitemap.xml, resume.pdf...) are served as-is.
+# Apache/cPanel routing for the prerendered SPA (mirrors vercel.json).
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # /about/ -> /about (one URL per page, matching the canonical tags)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # /about -> about.html when scripts/prerender.mjs produced it
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^.]+)$ /$1.html [L]
+
+  # Any other client-side route -> the app (index.html)
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
