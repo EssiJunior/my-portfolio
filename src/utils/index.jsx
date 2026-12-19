@@ -18,7 +18,8 @@ import {
   photoJourneyLanding,
   sosLD,
   tebunahTraining,
-  tebunahTech
+  tebunahTech,
+  shinnatini
 } from "../assets/projects";
 import { FaPython, FaPersonChalkboard,  FaNode, FaPhp, FaReact } from "react-icons/fa6";
 import { SiJavascript, SiNextdotjs, SiReact, SiGit, SiGithub, SiSwagger, SiThreedotjs, SiTailwindcss, SiReacthookform, SiExpress, SiFastapi, SiDjango, SiLaravel, SiMongodb, SiMysql, SiMongoose, SiRedux, SiI18Next, SiGitlab, SiVercel, SiCpanel, SiGithubactions, SiOvh, SiFilezilla, SiSass, SiElectron, SiClaude } from "react-icons/si";
@@ -474,6 +475,23 @@ const projects = [
 ];
 
 const realisations = [
+  {
+    id: "shinnatini",
+    name: "Shinnatini",
+    description:
+      "I built the web site of Shinnatini, a Cameroonian gospel artist. It presents her music, videos, concerts and bookings, in French and English, with a light and dark theme. I used NextJS, TailwindCSS, and other npm libraries for the UI. I deployed the site on OVH Cloud.",
+    tools: [
+      toolsLibrary.next,
+      toolsLibrary.tailwind,
+      toolsLibrary.ovhCloud,
+      toolsLibrary.git,
+      toolsLibrary.github
+    ],
+    role: "FrontEnd Developer",
+    code: "",
+    demo: "https://shinnatini.com/",
+    image: shinnatini,
+  },
   {
     id: "edn-shine",
     name: "Editions Shine Ministries",
