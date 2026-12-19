@@ -31,14 +31,15 @@ const Hero = memo(function Hero() {
   return (
     <section className={`overflow-hidden container pt-16 hero ${theme.hero.gradient}`}>
       <div className="container-hero h-full w-full grid grid-cols-1 md:grid-cols-[2fr_1fr] web:grid-cols-2 py-12">
-        <div className="brand flex flex-col justify-center items-start p-16 max-sm:px-8 max-md:items-center [&>p]:max-md:text-center [&>p]:max-md:!w-[90%]" style={{ color: theme.colors.text }}>
+        <div className="brand flex flex-col justify-center items-start p-16 max-sm:px-8 max-md:items-center [&>p]:max-md:text-center [&>h1]:max-md:text-center [&>p]:max-md:!w-[90%] [&>h1]:max-md:!w-[90%]" style={{ color: theme.colors.text }}>
           <Typography
             text={t("present")}
             style={{ fontSize: "1.25rem" }}
             className="font-space_mono" />
           <Typography
+            as="h1"
             text={t("me")}
-            style={{ fontSize: "2.75rem", fontWeight: "700", color: "white" }}
+            style={{ fontSize: "2.75rem", fontWeight: "700", color: "white", lineHeight: "normal" }}
             className="font-space_mono"
           />
           <Typography

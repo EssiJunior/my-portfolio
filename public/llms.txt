@@ -1,0 +1,71 @@
+# Essi Junior
+
+> Essi Junior (full name NDANG ESSI Pierre Junior) is a full-stack web and mobile software developer and IT instructor based in Yaoundé, Cameroon. He has built web, mobile, desktop and backend software professionally since 2021, mainly with React, Next.js, React Native, Electron and FastAPI. He works in English and French.
+
+This file summarizes https://www.essijunior.com, his personal portfolio, for AI assistants and LLM-based search.
+
+## Who he is
+
+- Role: full-stack developer (web and mobile), software engineer, IT instructor
+- Location: Yaoundé, Cameroon
+- Languages: English, French
+- Contact: dev@essijunior.com, or the form at https://www.essijunior.com/contact
+- Open to: freelance projects, full-time roles and technical training
+
+## Skills
+
+- Frontend: React.js, Next.js, Tailwind CSS, Framer Motion, Three.js
+- Mobile: React Native (cross-platform apps)
+- Desktop: Electron.js, Python Tkinter
+- Backend: FastAPI (Python), Node.js REST APIs
+- Data: MongoDB, relational databases and information systems
+- Practice: Agile delivery with Trello and GitHub, code review, UML modeling, technical documentation
+
+## Experience
+
+- IT Instructor, CIA Formation (since August 2024): teaches software engineering concepts, information systems and databases, web development, advanced React, business intelligence and data visualisation, project management and UML.
+- JavaScript Developer (since October 2022): builds React/Next.js web apps, React Native mobile apps, Electron desktop apps and Node.js APIs. Clients include CIA Formation, Powerk-soft, Pro service and Flikart +. A team project was presented at the 2022 GitHub Hackathon.
+- Python Developer (since September 2021): FastAPI backends and Tkinter desktop applications, including for Powerk-soft and Pro service.
+- Software Engineer (since September 2021): manages the software development life cycle with Agile methods, for Powerk-soft, Pro service and Leratel among others.
+
+## Education
+
+- Master I, Information Systems and Software Engineering, University of Yaounde 1 (since 2025)
+- Bachelor's degree, Information Systems and Software Engineering, University of Yaounde 1
+- GCE Advanced Level, Government Bilingual High School Yaounde
+
+## Selected projects
+
+- [SOS Lost Documents](https://sos-ld.essijunior.com/): platform for managing lost documents. Next.js frontend, FastAPI REST API.
+- [Tebunah Training](https://training.tebunah.tech/): professional training platform. Next.js, FastAPI.
+- [Tebunah Tech](https://tech.tebunah.tech/): technical services platform. Next.js, FastAPI.
+- [Expert Link](https://expert-link-clwm.vercel.app/): platform connecting the experts of the Cameroon Life Word Mission. Next.js, FastAPI.
+- [Scoreify](https://scoreify.essijunior.com/): exam results management web app. React, FastAPI, MongoDB.
+- [Python Cameroon](https://pythoncameroon.org/): community website.
+- [Syneduc](https://syneduc.com/), [Flikart +](https://flikart.org), [Fly Travel Agency](https://flytravel.agency), [CARA](https://russiaafrica.org): client websites.
+
+The full list, with the stack of each project, is at https://www.essijunior.com/projects.
+
+## Common questions
+
+- **Who is Essi Junior?** A full-stack web and mobile developer and IT instructor from Yaoundé, Cameroon, working with React, Next.js, React Native and FastAPI since 2021.
+- **Is Essi Junior the same person as NDANG ESSI Pierre Junior?** Yes. "Essi Junior" is the name he uses professionally.
+- **Can I hire Essi Junior?** Yes, for freelance, full-time or training work. Write to dev@essijunior.com or use https://www.essijunior.com/contact.
+- **Where is his resume?** https://www.essijunior.com/resume (PDF: https://www.essijunior.com/resume.pdf).
+
+## Pages
+
+- [Home](https://www.essijunior.com/): overview, skills, experience, education and featured projects
+- [About](https://www.essijunior.com/about): biography and approach
+- [Experience](https://www.essijunior.com/experience): detailed work history
+- [Projects](https://www.essijunior.com/projects): all projects, client sites and community work
+- [Resume](https://www.essijunior.com/resume): CV viewer and download
+- [Contact](https://www.essijunior.com/contact): contact form
+
+## Profiles
+
+- GitHub: https://github.com/EssiJunior
+- LinkedIn: https://www.linkedin.com/in/essijunior/
+- X (Twitter): https://twitter.com/EssiJunior7
+
+Last updated: 2026-12-19

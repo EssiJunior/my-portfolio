@@ -32,14 +32,15 @@ const Resume = memo(function Resume() {
                 <Breadcrumb label="resume" to="/resume" />
 
                 <SEO
-                    title={`Essi Junior's portfolio - Resume`}
-                    description="This is Essi Junior's portfolio website resume page. Here you can view aand (or) download my resume."
-                    name="Essi Junior"
-                    type="resume"
-                    link={`${baseURL}/resume`}
+                  title="Resume (CV) – Essi Junior, Full-Stack Developer"
+                  description="View or download the resume of Essi Junior, full-stack developer: skills in React, Next.js, React Native and FastAPI, experience and education in one PDF."
+                  name="Essi Junior"
+                  type="website"
+                  link={`${baseURL}/resume`}
+                  breadcrumb="Resume"
                 />
 
-                <PrimaryHeading text={t("resume")} subText={t("r1")} once />
+                <PrimaryHeading text={t("resume")} subText={t("r1")} once level="h1" />
 
         <div className="my-5 w-full h-1 flex"></div>
                 <Viewer fileUrl={`${window.location.origin}/resume.pdf`}

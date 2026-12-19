@@ -32,16 +32,17 @@ const Projects = memo(function Projects() {
     >
       <Breadcrumb label="projects" to="/projects" />
       <SEO
-        title={`Essi Junior's portfolio - Projects`}
-        description="This is Essi Junior's portfolio website projects page. Here you can view all my work."
+        title="Projects – Web & Mobile Apps by Essi Junior"
+        description="Web and mobile projects by Essi Junior: Next.js and FastAPI platforms, client websites and community work, each with its stack and live demo. Explore them."
         name="Essi Junior"
-        type="projects"
+        type="website"
         link={`${baseURL}/projects`}
+        breadcrumb="Projects"
       />
 
       {/* Projects */}
       <aside>
-        <PrimaryHeading text={t("projects")} subText={t("p1")} once />
+        <PrimaryHeading text={t("projects")} subText={t("p1")} once level="h1" />
 
         <div className="mt-20 flex flex-col">
           <VerticalTimeline>

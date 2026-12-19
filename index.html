@@ -3,26 +3,78 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/at.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171717" />
 
-    <meta name="description"
-        content="This is Essi Junior's portfolio website. Here you can view all my professional skills, academic level, resume, public works and work mentality."
-        data-rh="true" data-react-helmet="true" />
-    <meta property="og:type" content="Portfolio" />
-    <meta property="og:url" content="https://essijunior.com" />
-    <meta property="og:title" content="Essi Junior's portfolio" />
-    <meta property="og:image" content="/me.webp" />
-    <meta property="og:description"
-        content="This is Essi Junior's portfolio website. Here you can view all my professional skills, academic level, resume, public works and work mentality." />
-    <meta name="twitter:creator" content="Essi Junior's portfolio" />
-    <meta name="twitter:card" content="Portfolio" />
-    <meta name="twitter:title" content="Essi Junior's portfolio" />
-    <meta name="twitter:description"
-        content="This is Essi Junior's portfolio website. Here you can view all my professional skills, academic level, resume, public works and work mentality." />
-    <meta property="twitter:image" content="/me.webp" />
-    <title>Essi Junior</title>
+    <!--
+      Fallback metadata for crawlers that don't run JavaScript. data-rh="true" lets
+      react-helmet-async replace these per page in the browser instead of duplicating them.
+      There is deliberately no canonical here: this file is served for every route.
+    -->
+    <title>Essi Junior – Full-Stack Developer (React, Next.js)</title>
+    <meta name="description" data-rh="true"
+        content="Essi Junior is a full-stack web and mobile developer in Cameroon building with React, Next.js, React Native and FastAPI. See projects, experience and contact." />
+    <meta name="author" content="Essi Junior" data-rh="true" />
+    <meta property="og:site_name" content="Essi Junior" data-rh="true" />
+    <meta property="og:locale" content="en_US" data-rh="true" />
+    <meta property="og:type" content="website" data-rh="true" />
+    <meta property="og:url" content="https://www.essijunior.com/" data-rh="true" />
+    <meta property="og:title" content="Essi Junior – Full-Stack Developer (React, Next.js)" data-rh="true" />
+    <meta property="og:description" data-rh="true"
+        content="Essi Junior is a full-stack web and mobile developer in Cameroon building with React, Next.js, React Native and FastAPI. See projects, experience and contact." />
+    <meta property="og:image" content="https://www.essijunior.com/og-image.jpg" data-rh="true" />
+    <meta property="og:image:width" content="1200" data-rh="true" />
+    <meta property="og:image:height" content="630" data-rh="true" />
+    <meta property="og:image:alt" content="Essi Junior, full-stack developer" data-rh="true" />
+    <meta name="twitter:card" content="summary_large_image" data-rh="true" />
+    <meta name="twitter:site" content="@EssiJunior7" data-rh="true" />
+    <meta name="twitter:creator" content="@EssiJunior7" data-rh="true" />
+    <meta name="twitter:title" content="Essi Junior – Full-Stack Developer (React, Next.js)" data-rh="true" />
+    <meta name="twitter:description" data-rh="true"
+        content="Essi Junior is a full-stack web and mobile developer in Cameroon building with React, Next.js, React Native and FastAPI. See projects, experience and contact." />
+    <meta name="twitter:image" content="https://www.essijunior.com/og-image.jpg" data-rh="true" />
+    <meta name="twitter:image:alt" content="Essi Junior, full-stack developer" data-rh="true" />
+
+    <!-- Site-wide identity (no data-rh: Helmet must leave it in place). Keep in step with the site content. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.essijunior.com/#person",
+          "name": "Essi Junior",
+          "alternateName": "NDANG ESSI Pierre Junior",
+          "url": "https://www.essijunior.com/",
+          "image": "https://www.essijunior.com/me.webp",
+          "jobTitle": "Full-Stack Developer",
+          "description": "Full-stack web and mobile software developer and IT instructor, working with React, Next.js, React Native, Electron and FastAPI since 2021.",
+          "email": "mailto:dev@essijunior.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "Yaoundé", "addressCountry": "CM" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Yaounde 1" },
+          "knowsAbout": ["React", "Next.js", "React Native", "JavaScript", "Node.js", "Electron", "Python", "FastAPI", "Tailwind CSS", "MongoDB", "UML", "Software engineering"],
+          "knowsLanguage": ["en", "fr"],
+          "sameAs": [
+            "https://github.com/EssiJunior",
+            "https://www.linkedin.com/in/essijunior/",
+            "https://twitter.com/EssiJunior7"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.essijunior.com/#website",
+          "url": "https://www.essijunior.com/",
+          "name": "Essi Junior",
+          "inLanguage": ["en", "fr"],
+          "author": { "@id": "https://www.essijunior.com/#person" },
+          "publisher": { "@id": "https://www.essijunior.com/#person" }
+        }
+      ]
+    }
+    </script>
 
     <!-- Google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

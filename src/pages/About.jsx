@@ -39,14 +39,15 @@ const About = memo(function About() {
       <section className="about-container flex items-center justify-center flex-col py-20 px-0 max-w-[1300px] my-0 mx-auto">
         <Breadcrumb label="about" to="/about" icon="kthelypq.json" />
         <SEO
-          title={`Essi Junior's portfolio - About`}
-          description="This is Essi Junior's portfolio website about page. Here you can know more about me personaly."
+          title="About Essi Junior – Full-Stack Developer & IT Instructor"
+          description="Meet Essi Junior (NDANG ESSI Pierre Junior), a full-stack developer and IT instructor in Yaoundé. Learn his background, stack and approach, then get in touch."
           name="Essi Junior"
-          type="about"
+          type="profile"
           link={`${baseURL}/about`}
+          breadcrumb="About"
         />
 
-        <PrimaryHeading text={t("about")} subText={t("allA")} once/>
+        <PrimaryHeading text={t("about")} subText={t("allA")} once level="h1" />
 
         <AboutObjectSnippet />
 

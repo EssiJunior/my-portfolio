@@ -34,15 +34,16 @@ const Experience = memo(function Experience() {
       <Breadcrumb label="experience" to="/experience" />
 
       <SEO
-        title={`Essi Junior's portfolio - Experience`}
-        description="This is Essi Junior's portfolio website experience page. Here you can view all his professional skills, public works and work mentatility."
+        title="Experience – Essi Junior, Full-Stack Developer"
+        description="Essi Junior's work history as a software engineer, JavaScript and Python developer and IT instructor since 2021, with roles and responsibilities. Read more."
         name="Essi Junior"
-        type="experience"
+        type="website"
         link={`${baseURL}/experience`}
+        breadcrumb="Experience"
       />
 
 
-      <PrimaryHeading text={t("e2")} subText={t("e1")} once />
+      <PrimaryHeading text={t("e2")} subText={t("e1")} once level="h1" />
 
       <div className="mt-20 flex flex-col">
         <VerticalTimeline>

@@ -6,9 +6,12 @@ export const SEOProps = {
     title: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
+    type: PropTypes.oneOf(['website', 'profile', 'article']),
     link: PropTypes.string.isRequired,
     image: PropTypes.string,
+    imageAlt: PropTypes.string,
+    breadcrumb: PropTypes.string,
+    jsonLd: PropTypes.object,
 };
 
 export const lottieProps = {
@@ -63,5 +66,6 @@ export const typographyProps = {
     style: PropTypes.object,
     text: PropTypes.string,
     isGradient: PropTypes.bool,
-    className: PropTypes.string
+    className: PropTypes.string,
+    as: PropTypes.oneOf(['p', 'h1', 'h2', 'span'])
 }

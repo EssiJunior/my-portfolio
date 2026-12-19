@@ -32,11 +32,20 @@ const Home = memo(function Home({ skillsRef, educationRef }) {
       }}
     >
       <SEO
-        title={`Essi Junior's portfolio - Homepage`}
-        description="This is Essi Junior's portfolio website homepage. Here you can view all his professional skills, academic level, resume, public works and work mentatility."
+        title="Essi Junior – Full-Stack Developer (React, Next.js)"
+        description="Essi Junior is a full-stack web and mobile developer in Cameroon building with React, Next.js, React Native and FastAPI. See projects, experience and contact."
         name="Essi Junior"
-        type="homepage"
-        link={`${baseURL}`}
+        type="website"
+        link={`${baseURL}/`}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "@id": `${baseURL}/#profilepage`,
+          url: `${baseURL}/`,
+          name: "Essi Junior – Full-Stack Developer",
+          mainEntity: { "@id": `${baseURL}/#person` },
+          dateModified: "2026-12-19",
+        }}
       />
 
       <Hero />
