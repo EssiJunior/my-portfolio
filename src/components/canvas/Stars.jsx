@@ -6,7 +6,8 @@ import * as random from "maath/random/dist/maath-random.esm";
 
 const Stars = (props) => {
   const ref = useRef();
-  const [sphere] = useState(() => random.inSphere(new Float32Array(5000), { radius: 1.2 }));
+  // Length must be a multiple of 3 (x, y, z per point): 5000 left a last point with NaN coordinates.
+  const [sphere] = useState(() => random.inSphere(new Float32Array(4998), { radius: 1.2 }));
 
   useFrame((state, delta) => {
     ref.current.rotation.x -= delta / 10;

@@ -1,16 +1,10 @@
 // REACT COMPONENTS IMPORTS
-import { useRef, lazy, Suspense } from "react";
+import { useRef, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
-// PAGES
-const Home = lazy(() => import("@/pages/Home"));
-const Experience = lazy(() => import("@/pages/Experience"));
-const Contact = lazy(() => import("@/pages/Contact"));
-const Resume = lazy(() => import("@/pages/Resume"));
-const NotFound = lazy(() => import("@/pages/NotFound"));
-const Projects = lazy(() => import("@/pages/Projects"));
-const About = lazy(() => import("@/pages/About"));
+// PAGES (lazy-loaded, preloadable: see utils/routes.js)
+import { Home, Experience, Contact, Resume, NotFound, Projects, About } from "@/utils/routes";
 
 // CUSTOMIZED CONTAINERS
 // Imported eagerly: every page renders inside Layout, so lazy-loading it only added
