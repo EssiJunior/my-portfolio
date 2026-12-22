@@ -187,5 +187,13 @@
     "ph_404_label": "Error 404",
     "ph_404_text": "The link may be broken, or the page has moved.",
     "ph_404_home": "Back to home",
-    "ld_loading": "Loading"
+    "ld_loading": "Loading",
+    "ct_intro": "Tell me about a project, a job or a training.",
+    "ct_send": "Send message",
+    "ct_sending": "Sending…",
+    "ct_sent": "Message sent.",
+    "ct_sent_text": "Thanks, {{name}}. I'll reply to {{email}}.",
+    "ct_again": "Write another message",
+    "ct_fail": "Your message couldn't be sent. Try again, or write to",
+    "ct_direct": "Prefer email?"
 }

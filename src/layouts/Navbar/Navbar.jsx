@@ -9,6 +9,9 @@ import PropTypes from "prop-types";
 // PLUGIN (importing it initialises i18next)
 import "@/i18n";
 
+// CUSTOMIZED COMPONENTS
+import Letters from "@/components/Letters";
+
 // ASSETS
 import { logoOnDark, logoOnLight } from "@/assets/logo";
 
@@ -39,17 +42,6 @@ const QUICK = `h-10 rounded-full border border-[color:color-mix(in_srgb,currentC
   max-[759px]:h-9 ${FOCUS}`;
 
 /** Each letter in its own span, so hover can roll them one after another (22 ms apart). */
-const Letters = ({ text, className }) =>
-  [...text].map((c, i) => (
-    <span
-      key={i}
-      className={`inline-block whitespace-pre transition-transform duration-[550ms] motion-reduce:transition-none ${OUT} ${className}`}
-      style={{ transitionDelay: `${i * 22}ms` }}
-    >
-      {c}
-    </span>
-  ));
-
 const THEME_ICON = `h-[18px] w-[18px] fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round]
   transition-transform duration-[600ms] group-hover/theme:-rotate-[25deg] motion-reduce:transition-none ${OUT}`;
 
@@ -102,7 +94,6 @@ const LanguageToggle = ({ i18n, t }) => {
   );
 };
 
-Letters.propTypes = { text: PropTypes.string.isRequired, className: PropTypes.string };
 ThemeToggle.propTypes = { onToggle: PropTypes.func, isLight: PropTypes.bool, t: PropTypes.func.isRequired };
 LanguageToggle.propTypes = { i18n: PropTypes.object.isRequired, t: PropTypes.func.isRequired };
 

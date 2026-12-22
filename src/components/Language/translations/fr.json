@@ -187,5 +187,13 @@
     "ph_404_label": "Erreur 404",
     "ph_404_text": "Le lien est peut-être cassé, ou la page a été déplacée.",
     "ph_404_home": "Retour à l’accueil",
-    "ld_loading": "Chargement"
+    "ld_loading": "Chargement",
+    "ct_intro": "Parlez-moi d’un projet, d’un poste ou d’une formation.",
+    "ct_send": "Envoyer le message",
+    "ct_sending": "Envoi…",
+    "ct_sent": "Message envoyé.",
+    "ct_sent_text": "Merci, {{name}}. Je vous répondrai à {{email}}.",
+    "ct_again": "Écrire un autre message",
+    "ct_fail": "Votre message n’a pas pu être envoyé. Réessayez, ou écrivez à",
+    "ct_direct": "Vous préférez l’email ?"
 }
