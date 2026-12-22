@@ -152,6 +152,12 @@ const ProjectTile = memo(function ProjectTile({ project, index }) {
     const [open, setOpen] = useState(false);
     const [clamped, setClamped] = useState(false);
     const [band, setBand] = useState(0);
+    // True only while "Read more" opens or closes the picture. The height must not animate at
+    // any other time: ProjectTrack's fit() reads it to size the picture on short screens, and a
+    // height still mid-transition made fit() and the transition chase each other forever.
+    const [sliding, setSliding] = useState(false);
+    const slideTimer = useRef(0);
+    useEffect(() => () => clearTimeout(slideTimer.current), []);
     const descRef = useRef(null);
     const bandRef = useRef(null);
     const descId = useId();
@@ -171,6 +177,9 @@ const ProjectTile = memo(function ProjectTile({ project, index }) {
     // Reading more shrinks the picture to the title band, to make room for the text.
     const toggle = () => {
         if (!open) setBand(Math.ceil((bandRef.current?.offsetHeight || 60) + 36));
+        setSliding(true);
+        clearTimeout(slideTimer.current);
+        slideTimer.current = setTimeout(() => setSliding(false), 650);
         setOpen((o) => !o);
     };
 
@@ -208,7 +217,7 @@ const ProjectTile = memo(function ProjectTile({ project, index }) {
                 style={open ? { height: band } : undefined}
                 className={`pj-art relative z-[1] flex-none overflow-hidden
                     bg-[radial-gradient(90%_85%_at_50%_15%,#1B4396_0%,#111F43_55%,#080B17_100%)]
-                    transition-[height] duration-[600ms] ease-[var(--pj-ease)] motion-reduce:transition-none
+                    ${sliding ? 'transition-[height] duration-[600ms] ease-[var(--pj-ease)] motion-reduce:transition-none' : ''}
                     h-[var(--pj-art,clamp(220px,38vh,320px))] max-sm:h-[var(--pj-art,clamp(210px,30vh,260px))]`}
             >
                 <Shot project={project} t={t} />
