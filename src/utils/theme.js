@@ -1,10 +1,10 @@
 export const lightTheme = {
     colors: {
         navbar: '#fff',
-        navbarText: '#0e1217',
-        footer: '#0183b4',
-        bg: '#F2F2F2',
-        text: '#333',
+        navbarText: '#0D1224',
+        footer: '#2566E8',
+        bg: '#EEF3FD',
+        text: '#0D1224',
         grey: '#aaa',
     },
     hero: {
@@ -12,12 +12,12 @@ export const lightTheme = {
         glass: 'border-white'
     },
     experience: {
-        cardDot: '#0183b4',
-        skillDot: 'bg-[#0183b4]',
+        cardDot: '#2566E8',
+        skillDot: 'bg-[#2566E8]',
         links: 'text-yellow-700',
-        cardBackground: '#0fcde7',
-        cardText: '#000',
-        cardHeadingText: '#fff'
+        cardBackground: '#D8E3FB',
+        cardText: '#0D1224',
+        cardHeadingText: '#1B4396'
     },
     skills: {
         divider: 'via-secondary',
@@ -30,16 +30,16 @@ export const lightTheme = {
     tag: 'light',
     global: {
         subHeading: 'text-primary',
-        headingBox: 'bg-secondary',
+        headingBox: 'bg-primary',
     }
 };
 
 export const darkTheme = {
     colors: {
-        navbar: '#0e1217',
+        navbar: '#080B17',
         navbarText: '#fff',
-        footer: '#111111',
-        bg: '#171717',
+        footer: '#080B17',
+        bg: '#0D1224',
         text: '#fff',
         grey: '#555',
     },
@@ -48,12 +48,12 @@ export const darkTheme = {
         glass: 'border-secondary'
     },
     experience: {
-        cardDot: '#0fcde7',
-        skillDot: 'bg-[#0fcde7]',
+        cardDot: '#5EEAF7',
+        skillDot: 'bg-[#5EEAF7]',
         links: 'text-yellow-400',
-        cardBackground: '#0183b4',
+        cardBackground: '#2566E8',
         cardText: '#fff',
-        cardHeadingText: '#000',
+        cardHeadingText: '#fff',
     },
     skills: {
         divider: 'via-primary',
@@ -66,6 +66,6 @@ export const darkTheme = {
     tag: 'dark',
     global: {
         subHeading: 'text-secondary',
-        headingBox: 'bg-[#015779]',
+        headingBox: 'bg-[#16306B]',
     }
 };

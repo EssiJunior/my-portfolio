@@ -129,7 +129,7 @@ const Navbar = memo(function Navbar({ themeToggler }) {
                   fontSize: "2.5rem",
                   marginLeft: "0.5rem",
                   cursor: "pointer",
-                  color: "#0183b4",
+                  color: "#2566E8",
                 }}
                 onClick={toggleDrawer(true)}
               />

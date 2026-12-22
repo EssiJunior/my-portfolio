@@ -31,10 +31,10 @@ const AboutObjectSnippet = memo(function AboutObjectSnippet() {
   return (
     <section className="relative flex flex-col items-center justify-between py-4 lg:py-12 w-11/12 max-w-2xl">
       <div className="grid">
-        <div className="order-1 lg:order-2 from-[#0d1224] border-secondary relative  border bg-gradient-to-r to-[#0a0d37]">
+        <div className="order-1 lg:order-2 from-[#0d1224] border-[#5EEAF7] relative  border bg-gradient-to-r to-[#0a0d37]">
           <div className="flex flex-row">
-            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-pink-500 to-violet-600"></div>
-            <div className="h-[1px] w-full bg-gradient-to-r from-violet-600 to-transparent"></div>
+            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#5EEAF7] to-primary"></div>
+            <div className="h-[1px] w-full bg-gradient-to-r from-primary to-transparent"></div>
           </div>
           <div className="px-4 lg:px-8 py-5">
             <div className="flex flex-row space-x-2">

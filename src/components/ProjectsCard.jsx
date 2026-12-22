@@ -12,10 +12,10 @@ const ProjectsCard = memo(function ProjectsCard({ project }) {
     const {t} = useTranslation();
 
     return (
-        <div className="from-[#171717] border-secondary relative rounded-lg border bg-gradient-to-r to-[#272727] w-full font-space_mono">
+        <div className="from-[#0D1224] border-[#5EEAF7] relative rounded-lg border bg-gradient-to-r to-[#16306B] w-full font-space_mono">
             <div className="flex flex-row">
-                <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-pink-500 to-violet-600"></div>
-                <div className="h-[1px] w-full bg-gradient-to-r from-violet-600 to-transparent"></div>
+                <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#5EEAF7] to-primary"></div>
+                <div className="h-[1px] w-full bg-gradient-to-r from-primary to-transparent"></div>
             </div>
             <div className="px-4 lg:px-8 py-3 lg:py-5 relative">
                 <div className="flex flex-row space-x-1 lg:space-x-2 absolute top-1/2 -translate-y-1/2">
@@ -23,9 +23,9 @@ const ProjectsCard = memo(function ProjectsCard({ project }) {
                     <div className="h-2 w-2 lg:h-3 lg:w-3 rounded-full bg-orange-400"></div>
                     <div className="h-2 w-2 lg:h-3 lg:w-3 rounded-full bg-green"></div>
                 </div>
-                <Typography className={`text-center ml-3 text-secondary text-base lg:text-xl`} text={project.name} />
+                <Typography className={`text-center ml-3 text-[#5EEAF7] text-base lg:text-xl`} text={project.name} />
             </div>
-            <div className="overflow-hidden border-t-[2px] border-secondary px-4 lg:px-8 py-4 lg:py-8">
+            <div className="overflow-hidden border-t-[2px] border-[#5EEAF7] px-4 lg:px-8 py-4 lg:py-8">
                 <code className="font-mono text-xs md:text-sm lg:text-base">
                     <div className="blink">
                         <span className="mr-2 text-pink-500">const</span>

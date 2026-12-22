@@ -27,6 +27,10 @@ function App() {
   }, [])
 
   const [theme, setTheme] = useState(darkTheme);
+  // Lets CSS switch the brand variables per theme (src/index.css).
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme.tag;
+  }, [theme]);
   const toggleTheme = () => {
     setTheme(theme === lightTheme ? darkTheme : lightTheme);
   };

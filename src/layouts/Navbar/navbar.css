@@ -117,7 +117,7 @@
     --switch-height: 20px;
     /* circle */
     --circle-diameter: 32px;
-    --circle-bg: #0183b4;
+    --circle-bg: #2566E8;
     --circle-inset: calc((var(--circle-diameter) - var(--switch-height)) / 2);
 }
 

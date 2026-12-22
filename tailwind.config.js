@@ -7,8 +7,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#0183b4",
-        secondary: "#0fcde7",
+        // Brand colours, theme-aware via CSS variables in src/index.css
+        primary: "rgb(var(--primary-rgb) / <alpha-value>)",
+        secondary: "rgb(var(--secondary-rgb) / <alpha-value>)",
+        navy: "#0D1224",
         tertiary: "#fbb863",
         "red": "#de3e39",
         "green": "#078a65",

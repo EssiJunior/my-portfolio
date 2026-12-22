@@ -27,7 +27,7 @@
             var(--primary) 0deg,
             var(--secondary) 72.0000010728836deg,
             var(--primary) 144.0000021457672deg,
-            #fbb863 216.00000858306885deg,
+            var(--secondary) 216.00000858306885deg,
             var(--primary) 288.0000042915344deg,
             #fafafa 1turn);
     background-attachment: fixed;
@@ -53,7 +53,7 @@
     content: "";
     border-radius: 12px;
     pointer-events: none;
-    background: #84738c;
+    background: #16306B;
     background-attachment: fixed;
     border-radius: 12px;
     mask: linear-gradient(#0000, #0000),
@@ -76,7 +76,7 @@
             var(--primary) 0deg,
             var(--secondary) 72.0000010728836deg,
             var(--primary) 144.0000021457672deg,
-            #fbb863 216.00000858306885deg,
+            var(--secondary) 216.00000858306885deg,
             var(--primary) 288.0000042915344deg,
             #fafafa 1turn);
     background-attachment: fixed;

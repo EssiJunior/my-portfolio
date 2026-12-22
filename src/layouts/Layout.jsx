@@ -18,7 +18,10 @@ const Layout = memo(function Layout({ themeToggler, languageRef, skillsRef, educ
 
     return (
         <>
-            <section className='w-full h-full relative' >
+            {/* overflow-x-clip: wide content (the /about gallery, timeline decorations) made phones
+                zoom the whole page out. clip, not hidden: hidden creates a scroll container and
+                breaks the gallery's position: sticky. */}
+            <section className='w-full h-full relative overflow-x-clip' >
                 <ScrollToTop />
                 <FollowMouse />
                 <ScrollProgress />

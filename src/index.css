@@ -2,16 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Brand palette (public/essi-junior-logo/essi-junior-logo-guide.pdf):
+  Essi blue #2566E8, cyan #5EEAF7, navy #0D1224, plus blue shades 50-900.
+  The guide forbids cyan on white, so in the light theme "secondary" is blue 400.
+  --*-rgb channels feed Tailwind's primary/secondary colours (opacity modifiers work).
+  Default values are the dark theme; App.jsx sets <html data-theme="light|dark">.
+*/
 :root {
-    --primary: #0183b4;
-    --secondary: #0fcde7;
-    --bg: #F2F2F2;
+    --primary: #2566E8;
+    --primary-rgb: 37 102 232;
+    --secondary: #5EEAF7;
+    --secondary-rgb: 94 234 247;
+    --navy: #0D1224;
+    --navy-deep: #080B17;
+    --bg: #0D1224;
     --white: #FFFFFF;
     --black: #000000;
 
     --linear-gradient: linear-gradient(var(--primary), var(--secondary));
     --font-space_mono: 'Space Mono', monospace;
     --font-plus_jakarta_sans: "Plus Jakarta Sans", sans-serif;
+}
+
+:root[data-theme="light"] {
+    --secondary: #5185ED;
+    --secondary-rgb: 81 133 237;
+    --bg: #EEF3FD;
 }
 
 body {
@@ -76,7 +93,7 @@ a,
 }
 
 .gradient__text {
-    background: linear-gradient(89.97deg, #ff4a3f 1.84%, #ebdc57 102.67%);
+    background: linear-gradient(89.97deg, var(--primary) 1.84%, var(--secondary) 102.67%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -88,8 +105,8 @@ a,
 
 .black-gradient {
     background: #000000;
-    background: -webkit-linear-gradient(to right, #171717, #000000);
-    background: linear-gradient(to right, #171717, #000000);
+    background: -webkit-linear-gradient(to right, var(--navy), var(--navy-deep));
+    background: linear-gradient(to right, var(--navy), var(--navy-deep));
 }
 
 .primary-gradient {

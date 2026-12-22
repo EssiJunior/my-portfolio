@@ -12,11 +12,11 @@ export default function ScrollHorizontal() {
     const { t } = useTranslation();
 
     const items = [
-        { id: 1, color: "#ff0088", label: t(`intro`), image: me1 },
-        { id: 2, color: "#dd00ee", label: t(`a2`), image: me2 },
-        { id: 3, color: "#9911ff", label: t(`a3`), image: me3 },
-        { id: 4, color: "#0d63f8", label: t(`a4`), image: me4 },
-        { id: 5, color: "#0cdcf7", label: t(`a5`), image: me5 },
+        { id: 1, color: "#ACC5F6", label: t(`intro`), image: me1 },
+        { id: 2, color: "#81A6F2", label: t(`a2`), image: me2 },
+        { id: 3, color: "#5185ED", label: t(`a3`), image: me3 },
+        { id: 4, color: "#2566E8", label: t(`a4`), image: me4 },
+        { id: 5, color: "#5EEAF7", label: t(`a5`), image: me5 },
     ]
 
     const containerRef = useRef(null)
