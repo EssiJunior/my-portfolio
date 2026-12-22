@@ -29,6 +29,15 @@ const pagesByPath = {
   "/resume": Resume,
 };
 
+// After the first page is on screen (App.jsx): load the other pages' code while the browser is
+// idle, so moving between pages never has to show PageLoader. Skipped when the visitor asks to save data.
+export const preloadAllRoutes = () => {
+  if (navigator.connection?.saveData) return;
+  const run = () => Object.values(pagesByPath).forEach((page) => page.preload().catch(() => {}));
+  if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 4000 });
+  else setTimeout(run, 1500);
+};
+
 // Called before the first render (main.jsx): with the page's code already loaded, React's
 // first commit replaces the prerendered HTML with the real page directly, instead of
 // blanking it to show PageLoader. Never rejects: on failure the normal lazy path takes over.

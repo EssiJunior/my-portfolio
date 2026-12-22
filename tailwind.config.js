@@ -30,10 +30,16 @@ export default {
         "ph-rise": { from: { transform: "translate3d(0, 108%, 0)" }, to: { transform: "none" } },
         // ProjectTile's "In progress" dot
         "pj-pulse": { "50%": { boxShadow: "0 0 0 6px rgba(251, 184, 99, 0)" } },
+        // PageLoader: a highlight runs along its line (same as the first-load veil in index.html)
+        "veil-sheen": { from: { transform: "translateX(-100%)" }, to: { transform: "translateX(250%)" } },
+        // PageLoader's mark comes into focus
+        "veil-mark": { from: { opacity: "0", transform: "translateY(16px) scale(.94)", filter: "blur(8px)" } },
       },
       animation: {
         "ph-rise": "ph-rise 1s cubic-bezier(.22,.61,.36,1) both",
         "pj-pulse": "pj-pulse 2.4s ease-in-out infinite",
+        "veil-sheen": "veil-sheen 1.6s ease-in-out infinite",
+        "veil-mark": "veil-mark 1.1s cubic-bezier(.2,.8,.2,1) .08s both",
       },
       fontFamily:{
         space_mono: "var(--font-space_mono)",

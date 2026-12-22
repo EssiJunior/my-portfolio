@@ -32,10 +32,11 @@ export default function PageHeadline({ number, label, text, align = "end", class
                 ${end ? "min-[900px]:text-right" : ""}`}>
                 <span className="sr-only">{label}: </span>
                 {lines.map((line, i) => (
-                    // Each line is a mask (with room for descenders); its inner span rises into it.
+                    // Each line is a mask (with room for descenders); its inner span rises into it,
+                    // held while the first-load veil is still down (html.ej-hold, see utils/veil.js).
                     <span key={i} className="-mb-[.18em] block overflow-hidden pb-[.18em]" aria-hidden="true">
                         <span
-                            className="inline-block animate-ph-rise motion-reduce:animate-none"
+                            className="inline-block animate-ph-rise motion-reduce:animate-none [.ej-hold_&]:[animation-play-state:paused]"
                             style={{ animationDelay: `${120 + i * 110}ms` }}
                         >
                             {line}

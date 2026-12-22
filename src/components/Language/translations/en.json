@@ -186,5 +186,6 @@
     "ph_404": "This page\ndoesn’t exist.",
     "ph_404_label": "Error 404",
     "ph_404_text": "The link may be broken, or the page has moved.",
-    "ph_404_home": "Back to home"
+    "ph_404_home": "Back to home",
+    "ld_loading": "Loading"
 }

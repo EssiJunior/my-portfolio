@@ -186,5 +186,6 @@
     "ph_404": "Cette page\nn’existe pas.",
     "ph_404_label": "Erreur 404",
     "ph_404_text": "Le lien est peut-être cassé, ou la page a été déplacée.",
-    "ph_404_home": "Retour à l’accueil"
+    "ph_404_home": "Retour à l’accueil",
+    "ld_loading": "Chargement"
 }

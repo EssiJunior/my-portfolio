@@ -12,9 +12,16 @@ import Cursor from '@/components/Cursor/Cursor';
 // UTILS
 import { darkTheme, lightTheme } from '@/utils/theme';
 import { BrowserRouter } from 'react-router-dom';
+import { liftVeil } from '@/utils/veil';
+import { preloadAllRoutes } from '@/utils/routes';
 
 function App() {
   const lenisRef = useRef(null)
+
+  // The page is rendered: lift the loading veil from index.html, then fetch the other pages.
+  useEffect(() => {
+    liftVeil().then(preloadAllRoutes)
+  }, [])
 
   useEffect(() => {
     function update(data) {
@@ -27,10 +34,18 @@ function App() {
     return () => cancelFrame(update)
   }, [])
 
-  const [theme, setTheme] = useState(darkTheme);
-  // Lets CSS switch the brand variables per theme (src/index.css).
+  // The visitor's last choice (localStorage "ej-theme"), dark when there is none.
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('ej-theme') === 'light' ? lightTheme : darkTheme;
+    } catch {
+      return darkTheme; // storage blocked (private mode, cookies off)
+    }
+  });
+  // Lets CSS switch the brand variables per theme (src/index.css), and remembers the choice.
   useEffect(() => {
     document.documentElement.dataset.theme = theme.tag;
+    try { localStorage.setItem('ej-theme', theme.tag); } catch { /* storage blocked */ }
   }, [theme]);
   const toggleTheme = () => {
     setTheme(theme === lightTheme ? darkTheme : lightTheme);
