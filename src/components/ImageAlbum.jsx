@@ -16,7 +16,7 @@ export default function ScrollHorizontal() {
         { id: 2, color: "#81A6F2", label: t(`a2`), image: me2 },
         { id: 3, color: "#5185ED", label: t(`a3`), image: me3 },
         { id: 4, color: "#2566E8", label: t(`a4`), image: me4 },
-        { id: 5, color: "#5EEAF7", label: t(`a5`), image: me5 },
+        { id: 5, color: "#FFDD4A", label: t(`a5`), image: me5 },
     ]
 
     const containerRef = useRef(null)

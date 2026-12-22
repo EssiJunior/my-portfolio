@@ -38,9 +38,8 @@ This file summarizes https://www.essijunior.com, his personal portfolio, for AI 
 
 - [SOS Lost Documents](https://sos-ld.essijunior.com/): platform for managing lost documents. Next.js frontend, FastAPI REST API.
 - [Tebunah Training](https://training.tebunah.tech/): professional training platform. Next.js, FastAPI.
-- [Tebunah Tech](https://tech.tebunah.tech/): technical services platform. Next.js, FastAPI.
-- [Expert Link](https://expert-link-clwm.vercel.app/): platform connecting the experts of the Cameroon Life Word Mission. Next.js, FastAPI.
-- [Scoreify](https://scoreify.essijunior.com/): exam results management web app. React, FastAPI, MongoDB.
+- [Tebunah Tech](https://tebunah.tech/): technical services platform. Next.js, FastAPI.
+- [Expert Link](https://expert-link.essijunior.com/): platform connecting the experts of the Cameroon Life Word Mission. Next.js, FastAPI.
 - [Python Cameroon](https://pythoncameroon.org/): community website.
 - [Shinnatini](https://shinnatini.com/): website of a Cameroonian gospel artist (music, videos, concerts, bookings), bilingual French/English. Next.js, Tailwind CSS.
 - [Syneduc](https://syneduc.com/), [Flikart +](https://flikart.org), [Fly Travel Agency](https://flytravel.agency), [CARA](https://russiaafrica.org): client websites.
@@ -69,4 +68,4 @@ The full list, with the stack of each project, is at https://www.essijunior.com/
 - LinkedIn: https://www.linkedin.com/in/essijunior/
 - X (Twitter): https://twitter.com/EssiJunior7
 
-Last updated: 2026-12-19
+Last updated: 2026-12-22

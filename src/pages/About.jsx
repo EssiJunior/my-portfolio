@@ -1,5 +1,5 @@
 // REACT COMPONENTS
-import { memo, useState } from "react";
+import { memo } from "react";
 import { EmailSharp, Phone } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -8,16 +8,18 @@ import { useTheme } from "styled-components";
 
 // CUSTOMIZED COMPONENTS
 import SEO from "@/components/SEO/SEO";
-import Breadcrumb from "@/components/Breadcrumb";
 import Typography from "@/components/Typography/Typography";
 import Button from "@/components/Button/Button";
-import PrimaryHeading from "@/components/Headings/Primary"
+import PageHeadline from "@/components/Headings/PageHeadline";
+import { pageNumber } from "@/components/Headings/pageNumber";
 import AboutObjectSnippet from "@/components/AboutObjectSnippet";
 import ImageAlbum from "@/components/ImageAlbum";
+import Faq from "@/components/Faq/Faq";
 
 // UTILS
 import { themeProps } from "@/utils/prop-types";
 import { baseURL } from "@/utils";
+import { faqSchema } from "@/components/Faq/faqs";
 
 // STYLES
 import "@/styles/about.css";
@@ -36,8 +38,9 @@ const About = memo(function About() {
         color: `${theme.colors.text}`,
       }}
     >
-      <section className="about-container flex items-center justify-center flex-col py-20 px-0 max-w-[1300px] my-0 mx-auto">
-        <Breadcrumb label="about" to="/about" icon="kthelypq.json" />
+      <PageHeadline number={pageNumber("/about")} label={t("about")} text={t("ph_about")} align="end" />
+
+      <section className="about-container flex items-center justify-center flex-col pb-20 px-0 max-w-[1300px] my-0 mx-auto">
         <SEO
           title="About Essi Junior – Full-Stack Developer & IT Instructor"
           description="Meet Essi Junior (NDANG ESSI Pierre Junior), a full-stack developer and IT instructor in Yaoundé. Learn his background, stack and approach, then get in touch."
@@ -45,9 +48,8 @@ const About = memo(function About() {
           type="profile"
           link={`${baseURL}/about`}
           breadcrumb="About"
+          jsonLd={faqSchema(t)}
         />
-
-        <PrimaryHeading text={t("about")} subText={t("allA")} once level="h1" />
 
         <AboutObjectSnippet />
 
@@ -61,6 +63,8 @@ const About = memo(function About() {
         />
 
         <ImageAlbum />
+
+        <Faq />
 
         <div className="footer-heading w-[90%] text-start mb-8 mx-0">
           <Typography

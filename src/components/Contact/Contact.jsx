@@ -15,7 +15,7 @@ import emailjs from '@emailjs/browser';
 import { SectionWrapper } from "@/hoc";
 
 // UTILITIES
-import { slideIn, textVariant } from "@/utils/motion";
+import { slideIn } from "@/utils/motion";
 
 // STYLES
 import { styles } from "@/styles/styles";
@@ -111,13 +111,6 @@ const MemoisedContact = memo(function Contact() {
 
   return (
     <main>
-      {
-        page === '/contact' &&
-        <motion.div variants={textVariant()} className="mt-12" >
-          <p className={`${styles.sectionSubText} text-center text-primary`}>{t('inTouch')}</p>
-          <h1 className={`${styles.sectionHeadText} text-center green-text-gradient`}>{t('contact')}</h1>
-        </motion.div>
-      }
       <section
         className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
       >
@@ -215,6 +208,7 @@ const MemoisedContact = memo(function Contact() {
         <motion.div
           variants={slideIn("right", "tween", 0.2, 1)}
           className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
+          data-cursor-drag="on"
         >
           <EarthCanvas />
         </motion.div>

@@ -32,9 +32,9 @@
 <stop stop-opacity="0" stop-color="#2566E8" offset="1"/>
 </radialGradient>
 <linearGradient gradientUnits="userSpaceOnUse" y2="384.088" x2="1240.56" y1="-139.487" x1="1356.37" id="paint2_linear_340_660">
-<stop stop-color="#5EEAF7"/>
-<stop stop-color="#5EEAF7" offset="0.21875"/>
-<stop stop-opacity="0" stop-color="#5EEAF7" offset="1"/>
+<stop stop-color="#FFDD4A"/>
+<stop stop-color="#FFDD4A" offset="0.21875"/>
+<stop stop-opacity="0" stop-color="#FFDD4A" offset="1"/>
 </linearGradient>
 </defs>
 </svg>

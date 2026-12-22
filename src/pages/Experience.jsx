@@ -8,7 +8,6 @@ import { useTheme } from "styled-components";
 // CUSTOMIZED COMPONENTS
 import ExperienceCard from "@/components/ExperienceCard";
 import SEO from "@/components/SEO/SEO";
-import Breadcrumb from "@/components/Breadcrumb";
 
 // UTILITIES
 import { textVariant } from "@/utils/motion";
@@ -17,7 +16,8 @@ import { baseURL, experiences } from "@/utils";
 
 // STYLES
 import { styles } from "@/styles/styles";
-import PrimaryHeading from "../components/Headings/Primary";
+import PageHeadline from "@/components/Headings/PageHeadline";
+import { pageNumber } from "@/components/Headings/pageNumber";
 
 const Experience = memo(function Experience() {
   const theme = useTheme();
@@ -25,14 +25,12 @@ const Experience = memo(function Experience() {
 
   return (
     <motion.main
-      className="experience-page py-20 w-full flex flex-col justify-center items-center"
+      className="experience-page pb-20 w-full flex flex-col justify-center items-center"
       style={{
         backgroundColor: `${theme.colors.bg}`,
         color: `${theme.colors.text}`,
       }}
     >
-      <Breadcrumb label="experience" to="/experience" />
-
       <SEO
         title="Experience – Essi Junior, Full-Stack Developer"
         description="Essi Junior's work history as a software engineer, JavaScript and Python developer and IT instructor since 2021, with roles and responsibilities. Read more."
@@ -43,9 +41,9 @@ const Experience = memo(function Experience() {
       />
 
 
-      <PrimaryHeading text={t("e2")} subText={t("e1")} once level="h1" />
+      <PageHeadline number={pageNumber("/experience")} label={t("experience")} text={t("ph_experience")} align="end" />
 
-      <div className="mt-20 flex flex-col">
+      <div className="flex flex-col">
         <VerticalTimeline>
           {experiences(t).map((experience, index) => (
             <ExperienceCard

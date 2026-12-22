@@ -1,0 +1,227 @@
+/* Custom cursor (Cursor.jsx). Colours follow the logo guide:
+   dark theme and dark areas use yellow with navy ink; the light theme uses Essi blue with white
+   ink, since the guide forbids yellow on white. */
+
+html.ej-cursor-on,
+html.ej-cursor-on * {
+    cursor: none !important;
+}
+
+html.ej-cursor-on :is(input:not([type="submit"]):not([type="checkbox"]), textarea, [contenteditable="true"]) {
+    cursor: text !important;
+}
+
+.ej-cursor {
+    --ej-cursor: #FFDD4A;
+    --ej-cursor-rgb: 255, 221, 74;
+    --ej-cursor-ink: #0D1224;
+    --ej-cursor-edge-rgb: 13, 18, 36;
+    --ej-ease: cubic-bezier(0.19, 1, 0.22, 1);
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2147483000;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s;
+    will-change: transform;
+}
+
+:root[data-theme="light"] .ej-cursor:not(.is-dark) {
+    --ej-cursor: #2566E8;
+    --ej-cursor-rgb: 37, 102, 232;
+    --ej-cursor-ink: #fff;
+}
+
+.ej-cursor.is-on {
+    opacity: 1;
+}
+
+.ej-cursor-trail {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2147482000;
+    pointer-events: none;
+}
+
+.ej-cursor-dot,
+.ej-cursor-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ej-cursor-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--ej-cursor);
+    box-shadow:
+        0 0 0 1px rgba(var(--ej-cursor-edge-rgb), 0.28),
+        0 0 14px rgba(var(--ej-cursor-rgb), 0.55),
+        0 2px 8px rgba(var(--ej-cursor-edge-rgb), 0.14);
+    transition: width 0.45s var(--ej-ease), height 0.45s var(--ej-ease), opacity 0.3s;
+}
+
+.ej-cursor-ring {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--ej-cursor);
+    box-shadow:
+        0 0 0 1px rgba(var(--ej-cursor-edge-rgb), 0.16),
+        inset 0 0 0 1px rgba(var(--ej-cursor-edge-rgb), 0.1),
+        0 0 18px rgba(var(--ej-cursor-rgb), 0.35);
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    transition: transform 0.55s var(--ej-ease), opacity 0.35s;
+}
+
+.ej-cursor.is-link .ej-cursor-ring,
+.ej-cursor.is-drag .ej-cursor-ring {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.ej-cursor.is-link .ej-cursor-dot,
+.ej-cursor.is-drag .ej-cursor-dot {
+    width: 6px;
+    height: 6px;
+}
+
+.ej-cursor.is-down .ej-cursor-ring {
+    transform: translate(-50%, -50%) scale(0.82);
+}
+
+.ej-cursor.is-down .ej-cursor-dot {
+    width: 7px;
+    height: 7px;
+}
+
+.ej-cursor.is-text .ej-cursor-dot {
+    opacity: 0;
+}
+
+/* The disc with an icon (menu links). */
+.ej-cursor-badge {
+    position: absolute;
+    left: -39px;
+    top: -39px;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ej-cursor);
+    color: var(--ej-cursor-ink);
+    transform: scale(0);
+    will-change: transform;
+
+    svg {
+        grid-area: 1 / 1;
+        width: 32px;
+        height: 32px;
+        opacity: 0;
+        visibility: hidden;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+.ej-cursor.is-badge .ej-cursor-ring,
+.ej-cursor.is-badge .ej-cursor-dot,
+.ej-cursor.is-label .ej-cursor-ring,
+.ej-cursor.is-label .ej-cursor-dot {
+    opacity: 0;
+}
+
+/* The disc with words (project images). */
+.ej-cursor-label {
+    position: absolute;
+    left: -66px;
+    top: -66px;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ej-cursor);
+    color: var(--ej-cursor-ink);
+    white-space: nowrap;
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(var(--ej-cursor-edge-rgb), 0.12);
+    transform: scale(0);
+    transition: transform 0.5s var(--ej-ease);
+    will-change: transform;
+}
+
+.ej-cursor.is-label .ej-cursor-label {
+    transform: scale(1);
+}
+
+.ej-cursor.is-label.is-down .ej-cursor-label {
+    transform: scale(0.9);
+}
+
+/* Arrows either side of the ring (the draggable globe). */
+.ej-cursor-drag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+
+    svg {
+        position: absolute;
+        top: -8px;
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: var(--ej-cursor);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.55s var(--ej-ease);
+    }
+
+    svg:first-child {
+        left: -37px;
+    }
+
+    svg:last-child {
+        left: 21px;
+    }
+}
+
+.ej-cursor.is-drag .ej-cursor-drag {
+    opacity: 1;
+}
+
+.ej-cursor.is-drag.is-down .ej-cursor-drag svg:first-child {
+    transform: translateX(-7px);
+}
+
+.ej-cursor.is-drag.is-down .ej-cursor-drag svg:last-child {
+    transform: translateX(7px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ej-cursor-label,
+    .ej-cursor-ring,
+    .ej-cursor-dot {
+        transition: none;
+    }
+}

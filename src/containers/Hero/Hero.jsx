@@ -28,8 +28,10 @@ const Hero = memo(function Hero() {
   const theme = useTheme();
   const { t } = useTranslation();
 
+  // data-header-dark: in the light theme the top of the hero is Essi blue, so the header
+  // switches to its light logo and icons over it.
   return (
-    <section className={`overflow-hidden container pt-16 hero ${theme.hero.gradient}`}>
+    <section className={`overflow-hidden container hero ${theme.hero.gradient}`} data-header-dark={theme.tag === 'light' ? '' : undefined}>
       <div className="container-hero h-full w-full grid grid-cols-1 md:grid-cols-[2fr_1fr] web:grid-cols-2 py-12">
         <div className="brand flex flex-col justify-center items-start p-16 max-sm:px-8 max-md:items-center [&>p]:max-md:text-center [&>h1]:max-md:text-center [&>p]:max-md:!w-[90%] [&>h1]:max-md:!w-[90%]" style={{ color: theme.colors.text }}>
           <Typography

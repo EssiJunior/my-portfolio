@@ -4,7 +4,7 @@ import {
   flytravel,
   portfolio,
   colorfol,
-  scoreify,
+  // scoreify, // project commented out below
   vasesDhonneur,
   threeR,
   syneduc,
@@ -405,7 +405,7 @@ const projects = [
     ],
     role: "Fullstack Developer",
     code: "",
-    demo: "https://tech.tebunah.tech/",
+    demo: "https://tebunah.tech/",
     image: tebunahTech,
     inProgress: true,
   },
@@ -425,36 +425,37 @@ const projects = [
     ],
     role: "Fullstack Developer",
     code: "",
-    demo: "https://expert-link-clwm.vercel.app/",
+    demo: "https://expert-link.essijunior.com/",
     image: expertLink,
     inProgress: true,
   },
+  // {
+  //   id: 6,
+  //   name: "Scoreify",
+  //   description:
+  //     "I build the web app that manages exams results. I use ReactJS, TailwindCSS, Framer Motion, React Hook Form, and other npm libraries for the UI. I use FastAPI, Python, and other libraries to develop and document Rest APIs. The database is a NoSQL type, MongoDB. I use pymongo to bear it. I deployed the site on CPanel with Github actions bearing the CI/CD pipeline.",
+  //   tools: [
+  //     toolsLibrary.react,
+  //     toolsLibrary.tailwind,
+  //     toolsLibrary.framer,
+  //     toolsLibrary.reactHookForm,
+  //     toolsLibrary.fastapi,
+  //     toolsLibrary.python,
+  //     toolsLibrary.swagger,
+  //     toolsLibrary.mongodb,
+  //     toolsLibrary.cpanel,
+  //     toolsLibrary.git,
+  //     toolsLibrary.github,
+  //     toolsLibrary.githubActions,
+  //   ],
+  //   role: "Fullstack Developer",
+  //   code: "",
+  //   demo: "https://scoreify.essijunior.com/",
+  //   image: scoreify,
+  //   mockup: true, // laptop mockup: no live site to capture
+  // },
   {
     id: 6,
-    name: "Scoreify",
-    description:
-      "I build the web app that manages exams results. I use ReactJS, TailwindCSS, Framer Motion, React Hook Form, and other npm libraries for the UI. I use FastAPI, Python, and other libraries to develop and document Rest APIs. The database is a NoSQL type, MongoDB. I use pymongo to bear it. I deployed the site on CPanel with Github actions bearing the CI/CD pipeline.",
-    tools: [
-      toolsLibrary.react,
-      toolsLibrary.tailwind,
-      toolsLibrary.framer,
-      toolsLibrary.reactHookForm,
-      toolsLibrary.fastapi,
-      toolsLibrary.python,
-      toolsLibrary.swagger,
-      toolsLibrary.mongodb,
-      toolsLibrary.cpanel,
-      toolsLibrary.git,
-      toolsLibrary.github,
-      toolsLibrary.githubActions,
-    ],
-    role: "Fullstack Developer",
-    code: "",
-    demo: "https://scoreify.essijunior.com/",
-    image: scoreify,
-  },
-  {
-    id: 7,
     name: "Reduce-Reuse-Recycle",
     description:
       "I and my team built the web site for the 2024 Mountain Hub Hackathon. We used FrontEnd, TailwindCSS, Aceternity UI, and other npm libraries for the UI. Django, Django-rest, Swagger UI, and related libraries to develop and document Rest APIs. The database was an NoSQL type, MongoDB. I intervened in the development of the frontend. ",
@@ -508,7 +509,7 @@ const realisations = [
     ],
     role: "Fullstack Developer",
     code: "",
-    demo: "https://éditions-shine-ministries.com/",
+    demo: "https://editionshineministries.com/",
     image: ednShine,
     inProgress: true,
   },
@@ -528,7 +529,7 @@ const realisations = [
     ],
     role: "Fullstack Developer",
     code: "",
-    demo: "https://evangeliste-shine-ministries.com/",
+    demo: "https://evangelisteshineministries.com/",
     image: evShine,
     inProgress: true,
   },
@@ -550,23 +551,25 @@ const realisations = [
     code: "",
     demo: "https://ass-vasesdhonneur.com/",
     image: vasesDhonneur,
+    mockup: true, // laptop mockup: no live site to capture
   },
   {
     id: "cara",
     name: "CARA",
     description:
-      "I built the web site of a company that promotes services for African and Russian partneships. I used ReactJS, Tailwind CSS, Preline UI and other npm libraries for the UI. I utilized nodemailer to bear mail messages.",
+      "I built the first version of the web site of a company that promotes services for African and Russian partneships. I used ReactJS, Tailwind CSS, Preline UI and other npm libraries for the UI. I utilized nodemailer to bear mail messages.",
     tools: [toolsLibrary.react, toolsLibrary.tailwind, toolsLibrary.preline, toolsLibrary.cpanel, toolsLibrary.git, toolsLibrary.github],
     role: "FrontEnd Developer",
     code: "",
     demo: "https://russiaafrica.org",
     image: cara,
+    preferImage: true, // keep our image: the live site is no longer the version I built
   },
   {
     id: "fly-travel",
     name: "Fly Travel Agency",
     description:
-      "I built the static website of a traveling agency company. I used ReactJS, TailwindCSS, Material UI, emailJS, saas, i18next and other npm libraries for the UI.",
+      "I built the first version static website of a traveling agency company. I used ReactJS, TailwindCSS, Material UI, emailJS, saas, i18next and other npm libraries for the UI.",
     tools: [
       toolsLibrary.react,
       toolsLibrary.tailwind,
@@ -579,12 +582,13 @@ const realisations = [
     code: "",
     demo: "https://flytravel.agency",
     image: flytravel,
+    preferImage: true, // keep our image: the live site is no longer the version I built
   },
   {
     id: "colorfol-artists",
     name: "Colorfol artists",
     description:
-      "I maintained and built new interfaces of Colorfol artists web app. I used ReactJS, TailwindCSS, Material UI and other npm libraries for the UI.",
+      "I maintained and built some new interfaces of Colorfol artists web app. I used ReactJS, TailwindCSS, Material UI and other npm libraries for the UI.",
     tools: [
       toolsLibrary.react, 
       toolsLibrary.tailwind, 
@@ -595,6 +599,7 @@ const realisations = [
     code: "",
     demo: "https://www.artists.colorfol.com/",
     image: colorfol,
+    preferImage: true, // keep our image: the live site is no longer the version I built
   },
   {
     id: "srms",
@@ -613,6 +618,7 @@ const realisations = [
     code: "",
     demo: "",
     image: studentResultSystem,
+    mockup: true, // laptop mockup: no live site to capture
   },
   {
     id: "syneduc",
@@ -620,10 +626,10 @@ const realisations = [
     description:
       "I worked in the development of an e-learning platform for a company. We used Laravel. I improved my PHP level and my knowledge of the Laravel framework.",
     tools: [
-      toolsLibrary.laravel, 
-      toolsLibrary.php, 
-      toolsLibrary.mysql, 
-      toolsLibrary.git, 
+      toolsLibrary.laravel,
+      toolsLibrary.php,
+      toolsLibrary.mysql,
+      toolsLibrary.git,
       toolsLibrary.gitlab
     ],
     role: "FrontEnd Developer",
@@ -653,6 +659,7 @@ const realisations = [
     code: "",
     demo: "https://flikart.org",
     image: flikart,
+    mockup: true, // laptop mockup: no live site to capture
   },
   {
     id: "chp-compta",
@@ -673,7 +680,7 @@ const tests = [
     id: "pythonCameroon",
     name: "Python Cameroon",
     description:
-      "In 2025, I had the chance to join Python Cameroon. I'm actually UI/UX and Graphic Designer there. I visitted the site, it was very nice, with cool animations. I contributted to provide a better UI/UX.",
+      "In 2025, I had the chance to join Python Cameroon. I was UI/UX and Graphic Designer there till august 2026. I visitted the site, it was very nice, with cool animations. I contributted to provide a better UI/UX.",
     tools: [
       toolsLibrary.react,
       toolsLibrary.tailwind,

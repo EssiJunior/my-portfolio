@@ -1,0 +1,154 @@
+/* About page FAQ: sticky two-line heading on the left, an accordion of <details> on the right. */
+.ej-faq {
+  --faq-soft: #81A6F2;        /* blue 300: the heading's second line */
+  --faq-rule: rgba(255, 255, 255, 0.12);
+  --faq-muted: rgba(255, 255, 255, 0.72);
+  --faq-on: #FFDD4A;          /* the open toggle */
+  --faq-on-ink: #0D1224;
+
+  width: 90%;
+  margin: clamp(72px, 10vw, 140px) auto clamp(48px, 7vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  text-align: left;
+
+  &.ej-faq--light {
+    --faq-soft: #5185ED;      /* blue 400: 3.4:1 on #F5F6F7, fine for display type */
+    --faq-rule: rgba(13, 18, 36, 0.12);
+    --faq-muted: rgba(13, 18, 36, 0.7);
+    --faq-on: #2566E8;        /* no yellow on light backgrounds (logo guide) */
+    --faq-on-ink: #fff;
+  }
+
+  .ej-faq-head {
+    position: sticky;
+    top: 120px;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-plus_jakarta_sans);
+    font-weight: 700;
+    font-size: clamp(38px, 4.6vw, 66px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    span { display: block; text-wrap: balance; }
+    .is-soft { color: var(--faq-soft); }
+  }
+
+  .ej-faq-more {
+    margin: 28px 0 0;
+    font-size: 16px;
+    color: var(--faq-muted);
+    a {
+      font: inherit;
+      color: inherit;
+      text-decoration: underline !important; /* index.css removes it from every link with !important */
+      text-decoration-color: var(--faq-on) !important;
+      text-underline-offset: 4px;
+    }
+    a:hover { color: var(--faq-on); }
+  }
+
+  .ej-faq-list { border-top: 1px solid var(--faq-rule); }
+
+  .ej-faq-item {
+    border-bottom: 1px solid var(--faq-rule);
+    overflow: hidden;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 0;
+    list-style: none;
+    cursor: pointer;
+    font-size: clamp(18px, 1.5vw, 21px);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: none; }
+  summary:focus-visible span {
+    text-decoration: underline;
+    text-decoration-color: var(--faq-on);
+    text-underline-offset: 6px;
+  }
+  summary:focus-visible i {
+    border-color: var(--faq-on);
+    box-shadow: inset 0 0 0 1px var(--faq-on); /* inside the circle: the item clips anything outside */
+  }
+
+  /* The toggle: an outlined + that turns into a filled − when the answer is open. */
+  summary i {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--faq-rule);
+    transition: background-color .35s, border-color .35s, color .35s;
+  }
+  summary i::before,
+  summary i::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 13px;
+    height: 1.6px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform .35s cubic-bezier(.22, .61, .36, 1);
+  }
+  summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
+  summary:hover i { border-color: currentColor; }
+
+  .ej-faq-item[open]:not(.is-closing) summary i {
+    background: var(--faq-on);
+    border-color: var(--faq-on);
+    color: var(--faq-on-ink);
+  }
+  .ej-faq-item[open]:not(.is-closing) summary i::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .ej-faq-item p {
+    margin: 0;
+    max-width: 62ch;
+    padding: 0 60px 30px 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--faq-muted);
+    a {
+      font: inherit;
+      color: inherit;
+      text-decoration: underline !important;
+      text-decoration-color: var(--faq-on) !important;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--faq-on); }
+  }
+}
+
+@media (max-width: 900px) {
+  .ej-faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    .ej-faq-head { position: static; }
+    summary { padding: 22px 0; }
+    .ej-faq-item p { padding-right: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ej-faq summary i,
+  .ej-faq summary i::before,
+  .ej-faq summary i::after { transition: none; }
+}

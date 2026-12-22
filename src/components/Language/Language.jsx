@@ -1,11 +1,11 @@
 // REACT COMPONENT
-import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next';
 
 // CUSTOMIZED COMPONENT
 import Typography from '../Typography/Typography';
 
-// PLUGIN
-import i18n from '@/i18n';
+// PLUGIN (importing it initialises i18next)
+import '@/i18n';
 
 // ASSETS
 import FR from '@/assets/languages/FR.svg'
@@ -17,54 +17,34 @@ import { languageProps } from '@/utils/prop-types';
 // STYLE
 import './language.css'
 
-function Language({ style, text = true, page = 'default', languageRef }) {
-  const [language, setLanguage] = useState('en');
-  const onOptionChangeHandler = (language) => {
-    i18n.changeLanguage(language)
-  }
+const LANGUAGES = [
+  { code: 'fr', name: 'Français', flag: FR },
+  { code: 'en', name: 'English', flag: EN },
+];
 
-  useEffect(() => {
-    if (page === 'default')
-      onOptionChangeHandler(language)
-
-  }, [page, language])
+// Reads the language from i18next, so it stays in step with the header's EN/FR switch.
+function Language({ style, text = true, languageRef }) {
+  const { i18n } = useTranslation();
+  const current = (i18n.resolvedLanguage || i18n.language || 'en').slice(0, 2);
 
   return (
-    page === 'default' ?
-      <div className="lan-back" style={style} id='language' ref={languageRef}>
-        <div onClick={() => {
-          onOptionChangeHandler('fr')
-          setLanguage('fr')
-        }} style={language === 'fr' ? { border: '1px solid #990000' } : {}}>
-          <img src={FR} alt="French" loading='lazy' />
-        </div>
-        <div onClick={() => {
-          onOptionChangeHandler('en')
-          setLanguage('en')
-        }} style={language === 'en' ? { border: '1px solid #990000' } : {}}>
-          <img src={EN} alt="English" loading='lazy' />
-        </div>
-        {text &&
-          <Typography text={language === 'fr' ? "Français" : "English"} />
-        }
-      </div>
-      :
-      <div className="lan-back" style={style}>
-        <div onClick={() => {
-          onOptionChangeHandler('fr')
-          setLanguage('fr')
-        }} style={{ display: 'flex' }}>
-          <img src={FR} alt="French" loading='lazy' width='10px' height='10px' />
-          <Typography text='Fran&ccedil;ais' className='ms-3' />
-        </div>
-        <div onClick={() => {
-          onOptionChangeHandler('en')
-          setLanguage('en')
-        }} style={{ display: 'flex' }}>
-          <img src={EN} alt="English" loading='lazy' />
-          <Typography text='English' className='ms-3' />
-        </div>
-      </div>
+    <div className="lan-back" style={style} id='language' ref={languageRef}>
+      {LANGUAGES.map(({ code, name, flag }) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-label={name}
+          aria-pressed={current === code}
+          onClick={() => i18n.changeLanguage(code)}
+        >
+          <img src={flag} alt="" loading='lazy' />
+        </button>
+      ))}
+      {text &&
+        <Typography text={current === 'fr' ? 'Français' : 'English'} />
+      }
+    </div>
   )
 }
 

@@ -81,7 +81,7 @@ const GlowCard = ({ identifier, icon, date, title, company }) => {
 
   return (
     <div className={`glow-container-${identifier} glow-container`}>
-      <article className={`glow-card glow-card-${identifier} h-fit cursor-pointer border border-[#5EEAF7] transition-all duration-300 relative bg-[#0D1224] text-white rounded-xl hover:border-transparent w-4/5`}>
+      <article data-cursor-dark className={`glow-card glow-card-${identifier} h-fit cursor-pointer border border-[#FFDD4A] transition-all duration-300 relative bg-[#0D1224] text-white rounded-xl hover:border-transparent w-4/5`}>
         <div className="glows"></div>
         <div className="p-3 relative">
           <img
@@ -93,7 +93,7 @@ const GlowCard = ({ identifier, icon, date, title, company }) => {
             className="absolute bottom-0 opacity-80"
           />
           <div className="flex justify-center">
-            <p className={`text-xs sm:text-sm  font-space_mono text-[#5EEAF7]`}>
+            <p className={`text-xs sm:text-sm  font-space_mono text-[#FFDD4A]`}>
               {date}
             </p>
           </div>

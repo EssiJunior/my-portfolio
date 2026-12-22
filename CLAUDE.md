@@ -27,21 +27,22 @@ There is no test suite. `/test` and `compress.js` (an imagemin to WebP script) a
   1. Tailwind 3 utility classes (the main one).
   2. Plain CSS files next to components, written with native CSS nesting (`.hero { .brand { … } }`) and minified by lightningcss.
   3. Theme objects from `styled-components`' `ThemeProvider`, read with `useTheme()`. styled-components is used **only** for theming; there are no `styled.div` components.
-  4. MUI components (Drawer, Breadcrumbs, Alert, Tooltip, icons, `useMediaQuery`).
+  4. MUI components (Breadcrumbs, Alert, Tooltip, icons, `useMediaQuery`).
 - Animation: framer-motion (variants in `src/utils/motion.js` and `src/utils/animation-framer.jsx`), Lenis smooth scroll driven by framer's `frame` loop in `App.jsx`, Lottie, react-fast-marquee, react-just-parallax.
 - 3D: three / @react-three/fiber / drei. `EarthCanvas` loads `public/planet/scene.gltf`; `StarsCanvas` uses `maath` (a transitive dependency, not in package.json).
 - i18n: i18next with `en` and `fr`. Default `en`. `keySeparator: false`, so `"exp.it_instructor.point1"` is one flat key, not a nested path.
 - Contact form: EmailJS (`@emailjs/browser`) using `VITE_SERVICE_ID`, `VITE_TEMPLATE_ID`, `VITE_PUBLIC_KEY` from a local `.env` (gitignored, not in the repo).
-- Resume: `@react-pdf-viewer` renders `public/resume.pdf`. Its worker loads from unpkg pinned to `pdfjs-dist@3.11.174` in `App.jsx`, which matches the installed version. Keep the two in step if pdfjs-dist is ever upgraded.
-- Icons: `react-icons` (Si*/Fa*/…), `@mui/icons-material`, and Lordicon web components (`<lord-icon>`, loaded by a CDN script in `index.html`, used in `Breadcrumb`).
+- Resume: `@react-pdf-viewer/core` renders `public/resume.pdf` inside `components/ResumeViewer` (our own title bar and zoom; a tiny in-house plugin gets the viewer's `zoom()`; the viewer gets `theme={theme.tag}`). `@react-pdf-viewer/default-layout` and `/theme` are still in package.json but no longer imported. Its worker loads from unpkg pinned to `pdfjs-dist@3.11.174` in `App.jsx`, which matches the installed version. Keep the two in step if pdfjs-dist is ever upgraded.
+- Icons: `react-icons` (Si*/Fa*/…), `@mui/icons-material`, and Lordicon web components (`<lord-icon>`, loaded by a CDN script in `index.html`).
 
 ## Architecture
 
 ```
-main.jsx            HelmetProvider, global CSS imports (pdf viewer, vertical timeline, index.css)
+main.jsx            HelmetProvider, global CSS imports (pdf viewer core, vertical timeline, index.css)
 App.jsx             theme state (dark by default), ThemeProvider, BrowserRouter, Lenis, pdf Worker
 containers/AnimatedRoutes.jsx   route table, AnimatePresence + Suspense(PageLoader)
-layouts/Layout.jsx  ScrollToTop, FollowMouse, ScrollProgress, Navbar, <Outlet/>, Footer
+App.jsx also renders components/Cursor (custom cursor, portal to <body>, fine pointers only)
+layouts/Layout.jsx  ScrollToTop, ScrollProgress, Navbar, <Outlet/>, Footer
 pages/              one file per route, thin; composes containers
 containers/         home-page sections (Hero, About, Experience, Skills, Education, Projects, ContactBloc)
 components/         reusable pieces (cards, headings, overlays, Button, SEO, canvas/…)
@@ -58,14 +59,14 @@ styles/styles.js    shared Tailwind class strings: styles.padding, sectionHeadTe
 | Path | Page | Notes |
 |---|---|---|
 | `/` | `pages/Home.jsx` | Hero → About → Experience → Skills → Education → Projects (first 5) → ContactBloc |
-| `/about` | `pages/About.jsx` | `AboutObjectSnippet` (code-styled bio), `ImageAlbum` (scroll-driven horizontal gallery), CTA buttons |
+| `/about` | `pages/About.jsx` | `AboutObjectSnippet` (code-styled bio), `ImageAlbum` (scroll-driven horizontal gallery), `Faq` (accordion of `<details>`; questions are `faq_qN`/`faq_aN` keys listed in `components/Faq/faqs.js`, which also builds the page's `FAQPage` JSON-LD; answers can link with `<contact>`, `<projects>`, `<resume>`, `<experience>`, `<mail>` tags), CTA buttons |
 | `/experience` | `pages/Experience.jsx` | `experiences(t)` on a `VerticalTimeline` |
-| `/projects` | `pages/Projects.jsx` | Three timelines: `projects`, `realisations`, `tests` |
-| `/resume` | `pages/Resume.jsx` | PDF viewer for `/resume.pdf` |
+| `/projects` | `pages/Projects.jsx` | Three pinned horizontal tracks (`projects`, `realisations`, `tests`) with chapter sheets between them; see `components/ProjectTrack`. No breadcrumb on this page. |
+| `/resume` | `pages/Resume.jsx` | Rail (download, open in a tab, last-updated date, links to the matching site pages) + `ResumeViewer`, a code-card-style document window. On phones the rail's links move below the document. |
 | `/contact` | `pages/Contact.jsx` | `ContactBloc` in its "page" variant |
-| `/notfound`, `*` | `pages/NotFound.jsx` | Outside `Layout` (no navbar/footer). English text is hard-coded. |
+| `/notfound`, `*` | `pages/NotFound.jsx` | Outside `Layout` (no navbar/footer), so it imports `@/i18n` itself. Text is in the `ph_404*` keys. |
 
-To add a route, change four places: `AnimatedRoutes.jsx` (lazy import + `<Route>` under the Layout route), `navlinks(t)` in `utils/index.jsx` (navbar, drawer and footer all read it), a translation key in **both** JSON files, and `public/sitemap.xml`. Give the page a `<SEO … link={`${baseURL}/path`} breadcrumb="Name" />` and a `<Breadcrumb label="key" to="/path" />` like the other pages. Also add the page to the "Pages" list in `public/llms.txt`.
+To add a route, change four places: `AnimatedRoutes.jsx` (lazy import + `<Route>` under the Layout route), `navlinks(t)` in `utils/index.jsx` (the header menu and the footer read it; the menu prepends Home, and `CURSOR_ICONS` in `Navbar.jsx` maps each path to a cursor icon), translation keys in **both** JSON files (the menu label and a `ph_<page>` headline), and `public/sitemap.xml`. Give the page a `<SEO … link={`${baseURL}/path`} breadcrumb="Name" />` like the other pages. (The visible breadcrumb component was removed; `breadcrumb` on `<SEO>` still emits the JSON-LD.) Also add the page to the "Pages" list in `public/llms.txt`.
 
 ### Page pattern
 
@@ -77,10 +78,9 @@ const X = memo(function X() {
   const { t } = useTranslation();
   return (
     <main style={{ backgroundColor: theme.colors.bg, color: theme.colors.text }}>
-      <Breadcrumb label="x" to="/x" />
       <SEO title="X – Essi Junior, Full-Stack Developer" description="…" name="Essi Junior"
            type="website" link={`${baseURL}/x`} breadcrumb="X" />
-      <PrimaryHeading text={t('…')} subText={t('…')} once level="h1" />
+      <PageHeadline number={pageNumber('/x')} label={t('x')} text={t('ph_x')} align="end" />
       …
     </main>
   );
@@ -97,7 +97,7 @@ Almost all recent commits are "add a project" or "update the resume". Here is ho
 
 ### Add or edit a project
 
-1. Add the screenshot as `.webp` in `src/assets/projects/`, then import and export it in `src/assets/projects/index.js`.
+1. Add the screenshot as `.webp` in `src/assets/projects/`, then import and export it in `src/assets/projects/index.js`. Use a plain capture of the live site, not a device mockup: a 1440×900 viewport, top of the page, cookie banners and pop-ups closed, resized to 1200×750, WebP quality 80 (about 30–60 KB). The card fills its frame with it, anchored to the top.
 2. Import it at the top of `src/utils/index.jsx` and add an entry to the right array:
    - `projects`: current or in-progress work. Shown on `/projects`, and **the first 5 appear on the home page** as sticky code-style cards.
    - `realisations`: client and public sites (string ids).
@@ -113,16 +113,18 @@ Almost all recent commits are "add a project" or "update the resume". Here is ho
      code: "",                    // "" hides the Code link
      demo: "https://…",           // "" hides the Demo link
      image: importedImage,        // "" shows no image
-     inProgress: true,            // optional: shows the amber PingIndicator
+     inProgress: true,            // optional: shows the "In progress" badge
+     mockup: true,                // optional: the image is an old transparent laptop mockup; shown contained instead of filling the frame
+     preferImage: true,           // optional: same display as `mockup`, for a site whose live version is no longer the one built (keep the original image)
    }
    ```
-4. Need a tool that isn't listed? Add it to `toolsLibrary` in `utils/index.jsx` as `{ icon: <SiX size={30}/>, label: "X" }`. Use `icon: null` when there's no icon; `ProjectCard` then renders the label as a text pill.
+4. Need a tool that isn't listed? Add it to `toolsLibrary` in `utils/index.jsx` as `{ icon: <SiX size={30}/>, label: "X" }`. Use `icon: null` when there's no icon; `ProjectTile` then renders the label as a text pill.
 
 **Sticky-card ids:** home-page cards get `id="sticky-card-${project.id}"`, and `index.css` defines `--index` only for `#sticky-card-1` … `#sticky-card-5`. The first five `projects` entries must therefore have ids 1–5. Inserting a project at the top means renumbering the rest, which earlier commits did.
 
 ### Update the resume
 
-Replace `public/resume.pdf` and keep the same filename.
+Replace `public/resume.pdf` and keep the same filename. Then set `RESUME_UPDATED` at the top of `pages/Resume.jsx` to the new date (the page shows it as "Updated April 2026"), and bump `/resume` in `public/sitemap.xml`.
 
 ### Experience, education, skills, bio
 
@@ -135,9 +137,9 @@ Replace `public/resume.pdf` and keep the same filename.
 
 ### Translations
 
-`src/components/Language/translations/{en,fr}.json`, flat keys, currently 124 each and in sync. Keys starting with `///` are section comments. Keys are short and cryptic (`p1`, `e2`, `sk`, `a3`…): grep for the key before reusing or renaming one. Every user-facing string in components should go through `t()`, and every new key goes into both files.
+`src/components/Language/translations/{en,fr}.json`, flat keys, currently 188 each and in sync. Keys starting with `///` are section comments. Keys are short and cryptic (`p1`, `e2`, `sk`, `a3`…): grep for the key before reusing or renaming one. Every user-facing string in components should go through `t()`, and every new key goes into both files.
 
-`src/i18n.jsx` is initialized as a side effect of importing it in `components/Language/Language.jsx`. It is not imported in `main.jsx`. The language choice is local `useState` in each `Language` instance (footer and drawer) and is not persisted.
+`src/i18n.jsx` is initialized as a side effect of importing it (`Navbar.jsx` and `components/Language/Language.jsx` do). It is not imported in `main.jsx`. The header's EN/FR switch and the footer's flags both read `i18n.language`, so they stay in step; `i18n.jsx` keeps `<html lang>` in sync. The choice is not persisted.
 
 ## SEO
 
@@ -145,13 +147,13 @@ Replace `public/resume.pdf` and keep the same filename.
 - `components/SEO/SEO.jsx` (react-helmet-async) sets title, description, author, canonical, Open Graph, Twitter and JSON-LD. Props: `title` (≤60 chars, "Topic – Essi Junior, …"), `description` (150–160 chars, ends with a call to action), `name`, `type` (`website` | `profile` | `article`), `link` (absolute), optional `image` (defaults to `ogImage`, the 1200×630 `public/og-image.jpg`), `imageAlt`, `breadcrumb` (emits a `BreadcrumbList`), `jsonLd` (one extra schema object). JSON-LD is serialized with `<` escaped. Every routed page, `/contact` included, renders one `<SEO>`.
 - `index.html` holds the fallback tags non-JS crawlers see. Each one has `data-rh="true"` so Helmet replaces it in the browser instead of adding a duplicate. Keep that attribute on any static tag that Helmet also sets. There is deliberately no canonical in `index.html`, because it is served for every route.
 - `index.html` also holds the site-wide `Person` + `WebSite` JSON-LD (`@id` `${baseURL}/#person`), **without** `data-rh`, so Helmet leaves it alone. Home adds a `ProfilePage` pointing at that `@id`.
-- Headings: one `<h1>` per page. On home it is the hero name (`Typography as="h1"`). On other pages it is `PrimaryHeading level="h1"`, or the Contact title on `/contact`. Section titles are `h2`.
+- Headings: one `<h1>` per page. On home it is the hero name (`Typography as="h1"`). Every other page opens with `PageHeadline`, whose `h1` holds the statement plus the page name in a visually hidden prefix. Section titles are `h2` (the first `/projects` track title included).
 - `public/llms.txt` is a plain-text summary of bio, skills, experience, projects and links for AI tools. `public/robots.txt` explicitly allows the AI crawlers.
 - The same facts (job title, skills, experience, social links, email) now live in the app, the `index.html` JSON-LD and `llms.txt`. Update all three when they change.
 
 ## Theming
 
-`App.jsx` holds `theme` state, which starts as `darkTheme`; `toggleTheme` is passed down to the Navbar switches. The choice is not persisted and ignores `prefers-color-scheme`.
+`App.jsx` holds `theme` state, which starts as `darkTheme`; `toggleTheme` is passed down to the header's theme button. The choice is not persisted and ignores `prefers-color-scheme`.
 
 Theme values come in two kinds. Mixing them up is the usual bug:
 - **Raw colors**, used in `style={{}}`: `theme.colors.{bg,text,navbar,navbarText,grey}`, `theme.experience.{cardBackground,cardText,cardDot,cardHeadingText}`.
@@ -163,21 +165,23 @@ Branch on `theme.tag === 'light' | 'dark'` for one-off differences, which is the
 
 Keep new UI consistent with this unless asked to redesign:
 - Brand: the logo kit and its rules are in `public/essi-junior-logo/` (read `essi-junior-logo-guide.pdf`). The navbar and loader use `logo-on-dark.svg` / `logo-on-light.svg` via `src/assets/logo/index.js`; keep the logo at least 30 px high.
-- Colors follow the logo: Essi blue `#2566E8` (`primary`), cyan `#5EEAF7` (`secondary`), navy `#0D1224` (`navy`, dark background), deeper navy `#080B17` (dark navbar and footer), and the guide's blue shades 50–900 (`#EEF3FD` light background, `#D8E3FB`, `#ACC5F6`, `#81A6F2`, `#5185ED`, `#2055C1`, `#1B4396`, `#16306B`, `#111F43`). `tertiary #fbb863` (amber) stays for status and syntax accents (ping dots, stars, code strings), and `red #de3e39` / `green #078a65` still override Tailwind's palettes.
-- `primary`/`secondary` are theme-aware CSS variables (`src/index.css`): `App.jsx` sets `<html data-theme>`, and in the light theme `secondary` becomes blue 400 `#5185ED`, because the guide forbids cyan on white (1.4:1). Tailwind reads the `--primary-rgb`/`--secondary-rgb` channels, so `bg-primary/30` works; plain CSS uses `var(--primary)`. Components that are dark in both themes (code cards, `GlowCard`) use a fixed `#5EEAF7` instead. White text needs blue 500 or darker.
+- Colors follow the logo: Essi blue `#2566E8` (`primary`), yellow `#FFDD4A` (`secondary`, guide v1.1; it replaced cyan), navy `#0D1224` (`navy`, dark background), deeper navy `#080B17` (menu panel), light background `#F5F6F7`, and the guide's blue shades 50–900 (`#EEF3FD`, `#D8E3FB`, `#ACC5F6`, `#81A6F2`, `#5185ED`, `#2055C1`, `#1B4396`, `#16306B`, `#111F43`). `tertiary #fbb863` (amber) stays for status and syntax accents (ping dots, stars, code strings), and `red #de3e39` / `green #078a65` still override Tailwind's palettes.
+- `primary`/`secondary` are theme-aware CSS variables (`src/index.css`): `App.jsx` sets `<html data-theme>`, and in the light theme `secondary` becomes blue 400 `#5185ED`, because the guide forbids yellow on white (1.3:1). Tailwind reads the `--primary-rgb`/`--secondary-rgb` channels, so `bg-primary/30` works; plain CSS uses `var(--primary)`. Components that are dark in both themes (code cards, `GlowCard`) use a fixed `#FFDD4A` instead. White text needs blue 500 or darker.
 - Type: Plus Jakarta Sans for body (`font-plus_jakarta_sans`), Space Mono for headings and "code" UI (`font-space_mono`). Both load from Google Fonts in `index.html`. All `h1`–`h6` are Space Mono globally.
-- Section headings: `components/Headings/Primary.jsx` (big centered title + italic subtitle; `once` = animate on mount, not in view; `level="h1"` for a page's main title, default `h2` for sections; it adds `font-plus_jakarta_sans` so the heading keeps its non-Space-Mono look) and `Secondary.jsx` (pill label between two lines). Usually paired with `Overlays/PrimaryHeadingOverlay` (blurred blue-200 blob), `LineOverlay` and `SecondaryHeadingOverlay`.
+- Page openings (all pages but Home): `components/Headings/PageHeadline.jsx`. A hairline rule, the page's menu number (`pageNumber(path)`, same numbering as the burger menu) and name in Space Mono, then a statement headline (`ph_<page>` keys; `\n` marks line breaks, so check both languages at 1440 px for a lone word) at up to 132 px whose lines rise in on load. `align="end"` sets it flush right with the label on the left, `"start"` sets it on the left; the pages alternate in menu order. Its side padding matches the header's, so the label sits under the logo.
+- Section headings: `components/Headings/Primary.jsx` (big centered title + italic subtitle; `once` = animate on mount, not in view; `level="h1"` is no longer used by any page, default `h2` for sections; it adds `font-plus_jakarta_sans` so the heading keeps its non-Space-Mono look) and `Secondary.jsx` (pill label between two lines). Usually paired with `Overlays/PrimaryHeadingOverlay` (blurred blue-200 blob), `LineOverlay` and `SecondaryHeadingOverlay`.
 - Signature motif: the "code editor card", meaning traffic-light dots, a gradient hairline and syntax-coloured spans (pink keywords, amber strings, cyan, orange). Used in `AboutObjectSnippet` and `ProjectsCard`.
 - `Button` is a large circular "magnetic" button (follows the cursor with a spring) with a primary→secondary gradient. It renders a `<button>`, so wrap it in `<Link>` or `<a>` for navigation, as Hero and About do.
 - `GlowCard` adds a conic-gradient border glow that follows the pointer. Each instance needs a **unique `identifier`**, because it queries the DOM by class.
-- Breakpoints: Tailwind defaults plus `xs: 450px` and `web: 990px`. JS breakpoints via MUI `useMediaQuery` are inconsistent (700, 990, 1100px). The navbar switches to drawer mode below 1100px.
-- Navbar is `fixed h-16`. Pages make room with top padding (`py-20`, `pt-16`).
+- Breakpoints: Tailwind defaults plus `xs: 450px` and `web: 990px`. JS breakpoints via MUI `useMediaQuery` are inconsistent (700, 990px).
+- Header (`layouts/Navbar`): fixed and transparent, logo left; EN/FR switch, theme button and a two-line burger right. It hides while scrolling down, returns on the way up, and gets a frosted band once scrolled. Over an element marked `data-header-dark` (the light-theme hero) it switches to the light logo and white icons. The burger opens a full-screen menu (`#ej-menu`: yellow lead sheet, navy panel, numbered links with a letter-roll hover) that locks scroll, traps Tab and closes on Escape. Pages make room with top padding (`py-20`, `pt-16`).
+- Cursor (`components/Cursor`): a dot with a canvas trail. The ring opens over anything clickable; `data-cursor-icon="home|user|chat|case|grid|doc"` shows an icon disc (menu links), `data-cursor-label="…"` a text disc (project screenshots on `/projects`), `data-cursor-drag="on"` side arrows (the globe). Yellow in the dark theme, blue in the light one, and yellow inside `data-cursor-dark` areas (footer, menu, code cards). Add `data-cursor-dark` to any new area that is dark or blue in both themes.
 
 ## Gotchas
 
 - `ContactBloc` and `Contact` decide between the home-section and `/contact` page variants by reading `window.location.pathname` into state, not from the router. Keep that in mind when you touch either.
 - `components/ImageAlbum.jsx` injects a global `<style>` that defines `.gallery`, `.gallery-item` and `.sticky-wrapper`. `containers/About/about.css` also uses `.gallery` (nested, so it currently survives). Prefix new class names to avoid more collisions.
-- `ProjectCard` (timeline, `/projects`) and `ProjectsCard` (code card, home) are different components with near-identical names.
+- `/projects` (`components/ProjectTrack`): each `ProjectTrack` section is as tall as the viewport plus its track's overflow; its inner `.pj-pin` is sticky and vertical scroll slides the cards sideways (JS sets the section height and the track transform). A `ProjectChapter` between two tracks overlaps the end of the previous track (negative margin) and sweeps a blue sheet over it; the previous track gets `tail` so it stays pinned during the sweep. Distances are `WIPE`/`HOLD` in `useTrackMode.js`. With reduced motion or a viewport under 520 px tall, everything switches to "free" mode: native swipe rows and static dividers. A description over 300 characters makes the card wide. On short screens `ProjectTrack` sets `--pj-art` to shrink the screenshot area (down to 90 px) so the cards fit under the heading row with their bottom margin. Tool icons show their name on hover (`.pj-tip`). `ProjectTile` (on `/projects`) and `ProjectsCard` (code card, home) are different components.
 - The site is client-rendered only (no prerender/SSR). Crawlers that don't run JS, including most AI crawlers, see only `index.html`'s static head and an empty `#root`.
 - `public/sitemap.xml` and `public/llms.txt` carry hand-written dates (`lastmod`, "Last updated"). Bump them when content changes.
 - `Contact.jsx`'s EmailJS error callback logs the error but never clears `loading` or shows a message.
@@ -189,4 +193,4 @@ Keep new UI consistent with this unless asked to redesign:
 
 - `npm run lint` fails with 15 errors (`--max-warnings 0`): 9 `no-unused-vars`, 5 `react/prop-types` (on `SecondaryHeading`, `FloatingCard`, `PingIndicator`, `GlowCard` extra props…) and 1 `no-undef` for `__dirname` in `vite.config.js` (ESLint env lacks `node`; Vite itself handles it). Don't add new lint errors. Fix the existing ones only if asked.
 - Unused exports and assets you may delete if a task touches them: `services`, the commented-out graphic-designer entries in `experiences` / `experiences_tech`, `capitalise`, `defaultLottieOptions`, `fadeIn`, `zoomIn`, `textVariants`, `cardHoverVariants`, the `recho` / `eCommerce` / `realEstate` images, and `wave_light.svg`.
-- Accessibility gaps: the theme toggles and language flags are clickable `div`s and inputs without full labels, `ScrollToTop` is a clickable `div`, and there is no reduced-motion handling except inside `ImageAlbum`. Fix these in any component you're already changing.
+- Accessibility gaps: `ScrollToTop` is a clickable `div`, and there is no reduced-motion handling except inside `ImageAlbum`. Fix these in any component you're already changing.

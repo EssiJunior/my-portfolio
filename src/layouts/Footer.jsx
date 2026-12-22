@@ -25,7 +25,7 @@ const Footer = memo(function Footer({ languageRef }) {
     const { t } = useTranslation();
 
     return (
-        <footer className='bg-primary'>
+        <footer className='bg-primary' data-cursor-dark>
             <div className="grid py-3 mx-auto">
                 <div className="container grid gap-4 px-8">
                     <p className={`${styles.sectionHeadText} text-end leading-none`}>{t('links')}</p>

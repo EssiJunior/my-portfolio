@@ -3,7 +3,7 @@ export const lightTheme = {
         navbar: '#fff',
         navbarText: '#0D1224',
         footer: '#2566E8',
-        bg: '#EEF3FD',
+        bg: '#F5F6F7',
         text: '#0D1224',
         grey: '#aaa',
     },
@@ -48,8 +48,8 @@ export const darkTheme = {
         glass: 'border-secondary'
     },
     experience: {
-        cardDot: '#5EEAF7',
-        skillDot: 'bg-[#5EEAF7]',
+        cardDot: '#FFDD4A',
+        skillDot: 'bg-[#FFDD4A]',
         links: 'text-yellow-400',
         cardBackground: '#2566E8',
         cardText: '#fff',

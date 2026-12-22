@@ -7,6 +7,7 @@ import { Worker } from '@react-pdf-viewer/core';
 
 // CUSTOMISED COMPONENT
 import AnimatedRoutes from '@/containers/AnimatedRoutes';
+import Cursor from '@/components/Cursor/Cursor';
 
 // UTILS
 import { darkTheme, lightTheme } from '@/utils/theme';
@@ -41,6 +42,7 @@ function App() {
         <AnimatedRoutes toggle={toggleTheme} />
       </BrowserRouter>
 
+      <Cursor />
       <ReactLenis root options={{ autoRaf: false }} ref={lenisRef} />
       <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js"></Worker>
     </ThemeProvider>

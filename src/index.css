@@ -4,16 +4,16 @@
 
 /*
   Brand palette (public/essi-junior-logo/essi-junior-logo-guide.pdf):
-  Essi blue #2566E8, cyan #5EEAF7, navy #0D1224, plus blue shades 50-900.
-  The guide forbids cyan on white, so in the light theme "secondary" is blue 400.
+  Essi blue #2566E8, yellow #FFDD4A, navy #0D1224, plus blue shades 50-900.
+  The guide forbids yellow on white, so in the light theme "secondary" is blue 400.
   --*-rgb channels feed Tailwind's primary/secondary colours (opacity modifiers work).
   Default values are the dark theme; App.jsx sets <html data-theme="light|dark">.
 */
 :root {
     --primary: #2566E8;
     --primary-rgb: 37 102 232;
-    --secondary: #5EEAF7;
-    --secondary-rgb: 94 234 247;
+    --secondary: #FFDD4A;
+    --secondary-rgb: 255 221 74;
     --navy: #0D1224;
     --navy-deep: #080B17;
     --bg: #0D1224;
@@ -28,7 +28,7 @@
 :root[data-theme="light"] {
     --secondary: #5185ED;
     --secondary-rgb: 81 133 237;
-    --bg: #EEF3FD;
+    --bg: #F5F6F7;
 }
 
 body {
