@@ -9,8 +9,12 @@ import { Viewer, SpecialZoomLevel } from "@react-pdf-viewer/core";
 // HOOKS
 import { useTheme } from "styled-components";
 
+// CUSTOMIZED COMPONENTS
+import WindowDots from "@/components/WindowDots";
+
 // UTILS
 import { ICONS } from "./icons";
+import { codeTheme } from "@/components/codeTheme";
 
 // STYLES
 // Only the PDF library's own elements (.rpv-core__*) are styled there; everything else is Tailwind.
@@ -39,10 +43,10 @@ function useZoomPlugin(onScale) {
     return { plugin, zoom };
 }
 
-// Title-bar buttons. Focus ring in the card's yellow (it is dark in both themes).
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFDD4A]";
-const zoomBtn = `inline-grid h-[34px] min-w-[34px] place-items-center rounded-full bg-transparent text-white
-    transition-[background-color,color,opacity] duration-200 enabled:hover:bg-white/10 disabled:cursor-default disabled:opacity-[.38] ${focus}`;
+// Title-bar buttons, in the window's GitHub colours (--code-* from codeTheme.js) with GitHub's blue focus ring.
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--code-focus)]";
+const zoomBtn = `inline-grid h-[34px] min-w-[34px] place-items-center rounded-full bg-transparent text-[color:var(--code-text)]
+    transition-[background-color,color,opacity] duration-200 enabled:hover:bg-[color:var(--code-hover)] disabled:cursor-default disabled:opacity-[.38] ${focus}`;
 
 const Icon = ({ d }) => (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
@@ -52,8 +56,9 @@ const Icon = ({ d }) => (
 );
 Icon.propTypes = { d: PropTypes.string.isRequired };
 
-// The resume as a document window in the site's "code card" style: dark in both themes,
-// with the file name and our own zoom and download controls in the title bar.
+// The resume as a document window in the site's "code card" style: GitHub Light in the light
+// theme, GitHub Dark in the dark one (codeTheme.js), with the file name and our own zoom and
+// download controls in the title bar, and the sheet on a grey desk like GitHub's file viewer.
 export default function ResumeViewer({ fileUrl, fileName }) {
     const theme = useTheme();
     const { t } = useTranslation();
@@ -123,27 +128,22 @@ export default function ResumeViewer({ fileUrl, fileName }) {
 
     return (
         <section
-            className="relative w-full overflow-clip rounded-[14px] border border-[#FFDD4A]/35 text-white
-                bg-[linear-gradient(160deg,#0D1224_0%,#111F43_55%,#16306B_100%)] shadow-[0_30px_60px_-30px_rgba(8,11,23,.55)]
-                max-sm:rounded-[10px]"
+            className="relative w-full overflow-clip rounded-[14px] border border-[color:var(--code-border)] bg-[color:var(--code-desk)]
+                text-[color:var(--code-text)] shadow-[shadow:var(--code-shadow)] max-sm:rounded-[10px]"
+            style={codeTheme(theme.tag)}
             data-rs-ready={ready ? "" : undefined}
             aria-label={t("rs_doc_label")}
-            data-cursor-dark
+            data-cursor-dark={theme.tag === "dark" ? "" : undefined}
         >
-            <div className="h-px bg-[linear-gradient(90deg,transparent,#FFDD4A_35%,#2566E8_70%,transparent)]" aria-hidden="true" />
             {/* Title bar: sticks under the header while the page scrolls past the sheet. */}
-            <div className="sticky top-0 z-[2] grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[#FFDD4A]/35
-                bg-[#0D1224]/[.92] py-2.5 pl-[18px] pr-3.5 backdrop-blur-[10px] max-sm:grid-cols-[auto_1fr] max-sm:py-2 max-sm:pl-3 max-sm:pr-2">
-                <div className="flex gap-[7px] max-sm:hidden" aria-hidden="true">
-                    <i className="h-[11px] w-[11px] rounded-full bg-[#de3e39]" />
-                    <i className="h-[11px] w-[11px] rounded-full bg-[#fb923c]" />
-                    <i className="h-[11px] w-[11px] rounded-full bg-[#078a65]" />
-                </div>
-                <p className="m-0 whitespace-nowrap font-space_mono text-sm text-[#FFDD4A] max-sm:text-xs">{fileName}</p>
+            <div className="sticky top-0 z-[2] grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[color:var(--code-border)]
+                bg-[color:var(--code-bar)] py-2.5 pl-[18px] pr-3.5 max-sm:grid-cols-[auto_1fr] max-sm:py-2 max-sm:pl-3 max-sm:pr-2">
+                <span className="max-sm:hidden"><WindowDots /></span>
+                <p className="m-0 whitespace-nowrap font-space_mono text-sm text-[color:var(--code-text)] max-sm:text-xs">{fileName}</p>
 
                 <div className="flex items-center gap-2 justify-self-end">
                     {/* Hidden on phones: they pinch-zoom natively. */}
-                    <div className="flex items-center rounded-full border border-white/[.16] p-0.5 max-sm:hidden" role="group" aria-label={t("rs_zoom")}>
+                    <div className="flex items-center rounded-full border border-[color:var(--code-border)] bg-[color:var(--code-bg)] p-0.5 max-sm:hidden" role="group" aria-label={t("rs_zoom")}>
                         <button type="button" className={zoomBtn} onClick={() => step(-1)} disabled={!ready || !zoomed}
                             aria-label={t("rs_zoom_out")} title={t("rs_zoom_out")}>
                             <Icon d={ICONS.minus} />
@@ -157,8 +157,8 @@ export default function ResumeViewer({ fileUrl, fileName }) {
                             <Icon d={ICONS.plus} />
                         </button>
                     </div>
-                    <a className={`inline-grid h-[38px] w-[38px] place-items-center rounded-full border border-[#FFDD4A]/50 text-[#FFDD4A]
-                        transition-colors duration-200 hover:bg-[#FFDD4A] hover:text-[#0D1224] ${focus}`} href={fileUrl} download={fileName}
+                    <a className={`inline-grid h-[38px] w-[38px] place-items-center rounded-full border border-[color:var(--code-border)] bg-[color:var(--code-bg)]
+                        text-[color:var(--code-text)] transition-colors duration-200 hover:bg-[color:var(--code-hover)] hover:text-[color:var(--code-text)] ${focus}`} href={fileUrl} download={fileName}
                         aria-label={t("rs_download")} title={t("rs_download")}>
                         <Icon d={ICONS.download} />
                     </a>
@@ -173,10 +173,10 @@ export default function ResumeViewer({ fileUrl, fileName }) {
                 {...(zoomed ? { "data-lenis-prevent": "" } : {})}
             >
                 {state === "error" ? (
-                    <div className="absolute inset-0 grid place-content-center gap-3.5 p-6 text-center text-[15px] text-white/80">
+                    <div className="absolute inset-0 grid place-content-center gap-3.5 p-6 text-center text-[15px] text-[color:var(--code-punct)]">
                         <p>{t("rs_error")}</p>
                         <a href={fileUrl} download={fileName}
-                            className={`justify-self-center text-[#FFDD4A] hover:text-[#FFDD4A] [font:inherit] !underline underline-offset-4 ${focus}`}>
+                            className={`justify-self-center text-[color:var(--code-focus)] hover:text-[color:var(--code-focus)] [font:inherit] !underline underline-offset-4 ${focus}`}>
                             {t("rs_download")}
                         </a>
                     </div>
@@ -187,7 +187,7 @@ export default function ResumeViewer({ fileUrl, fileName }) {
                         defaultScale={SpecialZoomLevel.PageWidth}
                         plugins={[plugin]}
                         onDocumentLoad={() => setState("ready")}
-                        renderLoader={() => <div className="absolute inset-0 grid place-content-center gap-3.5 p-6 text-center text-[15px] text-white/80"><p>{t("rs_loading")}</p></div>}
+                        renderLoader={() => <div className="absolute inset-0 grid place-content-center gap-3.5 p-6 text-center text-[15px] text-[color:var(--code-punct)]"><p>{t("rs_loading")}</p></div>}
                         renderError={() => { queueMicrotask(() => setState("error")); return <span />; }}
                     />
                 )}

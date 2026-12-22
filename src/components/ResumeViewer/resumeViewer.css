@@ -1,24 +1,24 @@
 /* Overrides for the PDF library's own elements, which we can't put classes on.
    Everything else in ResumeViewer is Tailwind. */
 .rs-body {
-  /* Transparent surface so the window's gradient shows around the sheet. */
+  /* Transparent surface so the window's desk shows around the sheet. Colours: --code-* (codeTheme.js). */
   .rpv-core__viewer,
   .rpv-core__viewer--dark,
   .rpv-core__viewer--light {
     --rpv-core__inner-page-background-color: transparent;
     --rpv-core__doc-loading-background-color: transparent;
-    --rpv-core__spinner-border-color: #FFDD4A;
-    --rpv-core__spinner-border-transparent-color: rgba(255, 255, 255, 0.12);
+    --rpv-core__spinner-border-color: var(--code-focus);
+    --rpv-core__spinner-border-transparent-color: var(--code-border);
   }
   .rpv-core__page-layer {
-    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    box-shadow: var(--code-page-shadow);
   }
   .rpv-core__page-layer::after { box-shadow: none; }
 
   /* The one entrance: the sheet rises onto the desk once the PDF has loaded. */
   .rpv-core__inner-pages {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 221, 74, .5) transparent;
+    scrollbar-color: var(--code-border) transparent;
     opacity: 0;
     transform: translateY(28px);
   }
