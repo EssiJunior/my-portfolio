@@ -11,7 +11,7 @@ import Typography from "@/components/Typography/Typography";
 import Language from "@/components/Language/Language";
 
 // ASSETS
-import { logoDark, logoLight } from "@/assets/logo";
+import { logoOnDark, logoOnLight } from "@/assets/logo";
 
 // UTILITIES
 import { themeProps } from "@/utils/prop-types";
@@ -84,24 +84,22 @@ const Navbar = memo(function Navbar({ themeToggler }) {
           <div className="flex w-[40%] ml-4 max-[1100px]:w-full">
             <Link to="/">
               <img
-                src={theme.tag === "light" ? logoDark : logoLight}
-                alt="Logo"
-                title="Logo"
+                src={theme.tag === "light" ? logoOnLight : logoOnDark}
+                alt="Essi Junior, home"
                 loading="eager"
-                height="50px"
-                width="50px"
+                height="36"
+                width="130"
               />
             </Link>
           </div>
         ) : (
           <Link to="/">
             <img
-              src={theme.tag === "light" ? logoDark : logoLight}
-              alt="Logo"
-              title="Logo"
+              src={theme.tag === "light" ? logoOnLight : logoOnDark}
+              alt="Essi Junior, home"
               loading="eager"
-              height="50px"
-              width="50px"
+              height="36"
+              width="130"
             />
           </Link>
         )}

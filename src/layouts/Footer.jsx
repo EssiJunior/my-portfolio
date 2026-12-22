@@ -17,8 +17,7 @@ import { social, tech } from '@/utils/utilities';
 // STYLES
 import { styles } from "@/styles/styles";
 
-// ASSETS
-import { logoLight } from "@/assets/logo";
+// UTILS
 import { navlinks } from '@/utils'
 
 const Footer = memo(function Footer({ languageRef }) {

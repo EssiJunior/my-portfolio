@@ -2,7 +2,7 @@
 import { useTheme } from "styled-components";
 
 // ASSETS
-import { logoDark, logoLight } from "@/assets/logo";
+import { logoOnDark, logoOnLight } from "@/assets/logo";
 
 const PageLoader = () => {
   const theme = useTheme();
@@ -16,10 +16,11 @@ const PageLoader = () => {
       }}
     >
       <img
-        src={theme.tag === "light" ? logoDark : logoLight}
-        alt="Logo"
+        src={theme.tag === "light" ? logoOnLight : logoOnDark}
+        alt="Essi Junior"
         loading="eager"
-        width={120}
+        width={144}
+        height={40}
         className="animate-pulse"
       />
     </div>
