@@ -1,128 +1,14 @@
-/* The resume window: the site's code-card motif (navy → blue 800, yellow hairline,
-   traffic-light dots), dark in both themes, with a white A4 sheet inside. */
-.rs-window {
-  --rs-yellow: #FFDD4A;
-  position: relative;
-  width: 100%;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 221, 74, 0.35);
-  background: linear-gradient(160deg, #0D1224 0%, #111F43 55%, #16306B 100%);
-  color: #fff;
-  box-shadow: 0 30px 60px -30px rgba(8, 11, 23, 0.55);
-  overflow: clip;
-
-  .rs-hairline {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--rs-yellow) 35%, #2566E8 70%, transparent);
-  }
-
-  /* Title bar: sticks under the header while the page scrolls past the sheet. */
-  .rs-bar {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 14px 10px 18px;
-    background: rgba(13, 18, 36, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 221, 74, 0.35);
-  }
-
-  .rs-dots {
-    display: flex;
-    gap: 7px;
-    i { width: 11px; height: 11px; border-radius: 50%; background: #de3e39; }
-    i:nth-child(2) { background: #fb923c; }
-    i:nth-child(3) { background: #078a65; }
-  }
-
-  .rs-file {
-    margin: 0;
-    font-family: var(--font-space_mono);
-    font-size: 14px;
-    color: var(--rs-yellow);
-    white-space: nowrap;
-  }
-
-  .rs-tools {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .rs-zoom {
-    display: flex;
-    align-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 999px;
-    padding: 2px;
-  }
-
-  .rs-zoom button,
-  .rs-icon {
-    display: inline-grid;
-    place-items: center;
-    min-width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    color: #fff;
-    background: transparent;
-    transition: background-color .2s, color .2s, opacity .2s;
-  }
-  .rs-zoom button:hover:not(:disabled),
-  .rs-icon:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
-  .rs-zoom button:disabled {
-    opacity: .38;
-    cursor: default;
-  }
-  .rs-level {
-    padding: 0 8px;
-    font-family: var(--font-space_mono);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    min-width: 52px !important;
-  }
-  .rs-zoom button:disabled.rs-level { opacity: .7; }
-
-  .rs-icon {
-    width: 38px;
-    height: 38px;
-    border: 1px solid rgba(255, 221, 74, 0.5);
-    color: var(--rs-yellow);
-  }
-  .rs-icon:hover { background: var(--rs-yellow); color: #0D1224; }
-
-  :is(button, a):focus-visible {
-    outline: 2px solid var(--rs-yellow);
-    outline-offset: 2px;
-  }
-
-  /* The desk the sheet lies on. Until the PDF is measured it holds an A4-shaped space. */
-  .rs-body {
-    position: relative;
-    aspect-ratio: 595.5 / 842.25;
-    padding: clamp(10px, 2.4vw, 28px);
-  }
-  .rs-body[style*="height"] { aspect-ratio: auto; }
-
-  /* The library's own surface: transparent so the window's gradient shows around the sheet. */
+/* Overrides for the PDF library's own elements, which we can't put classes on.
+   Everything else in ResumeViewer is Tailwind. */
+.rs-body {
+  /* Transparent surface so the window's gradient shows around the sheet. */
   .rpv-core__viewer,
   .rpv-core__viewer--dark,
   .rpv-core__viewer--light {
     --rpv-core__inner-page-background-color: transparent;
     --rpv-core__doc-loading-background-color: transparent;
-    --rpv-core__spinner-border-color: var(--rs-yellow);
+    --rpv-core__spinner-border-color: #FFDD4A;
     --rpv-core__spinner-border-transparent-color: rgba(255, 255, 255, 0.12);
-  }
-  .rpv-core__inner-pages {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 221, 74, .5) transparent;
   }
   .rpv-core__page-layer {
     box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -131,49 +17,17 @@
 
   /* The one entrance: the sheet rises onto the desk once the PDF has loaded. */
   .rpv-core__inner-pages {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 221, 74, .5) transparent;
     opacity: 0;
     transform: translateY(28px);
   }
-  &.is-ready .rpv-core__inner-pages {
-    opacity: 1;
-    transform: none;
-    transition: opacity .5s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
-  }
-
-  .rs-msg {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-content: center;
-    gap: 14px;
-    padding: 24px;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 15px;
-    a {
-      justify-self: center;
-      font: inherit;
-      color: var(--rs-yellow);
-      text-decoration: underline !important; /* index.css removes it from every link */
-      text-underline-offset: 4px;
-    }
-  }
 }
-
-@media (max-width: 640px) {
-  .rs-window {
-    border-radius: 10px;
-    .rs-bar { grid-template-columns: auto 1fr; padding: 8px 8px 8px 12px; }
-    .rs-dots { display: none; }
-    .rs-file { font-size: 12px; }
-    .rs-zoom { display: none; } /* phones pinch-zoom natively */
-  }
+[data-rs-ready] .rs-body .rpv-core__inner-pages {
+  opacity: 1;
+  transform: none;
+  transition: opacity .5s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .rs-window .rpv-core__inner-pages,
-  .rs-window.is-ready .rpv-core__inner-pages {
-    transform: none;
-    transition: none;
-  }
+  .rs-body .rpv-core__inner-pages { transform: none; transition: none !important; }
 }

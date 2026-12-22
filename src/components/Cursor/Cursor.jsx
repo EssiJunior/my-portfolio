@@ -3,7 +3,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 // STYLES
-import './cursor.css';
+// The rule that hides the system cursor is global, in index.css (html.ej-cursor-on).
 
 /*
  * Custom cursor: a dot with a tapered trail.
@@ -35,6 +35,42 @@ const ICONS = {
     doc: <><path d="M14 4H7.6A1.6 1.6 0 0 0 6 5.6v12.8A1.6 1.6 0 0 0 7.6 20h8.8a1.6 1.6 0 0 0 1.6-1.6V8Z" /><path d="M14 4v4h4" /><path d="M9 13h6M9 16.4h4" /></>,
 };
 const ICON_NAMES = Object.keys(ICONS);
+
+/*
+ * Styles. The effect toggles state classes on the wrapper (is-on, is-link, is-drag, is-down,
+ * is-text, is-badge, is-label, is-dark); the parts react to them through `group-[.is-x]/c:`.
+ * Colours follow the logo guide: yellow with navy ink in the dark theme and inside dark areas,
+ * Essi blue with white ink in the light theme (no yellow on white). The canvas trail reads the
+ * same variables (readColors).
+ */
+const EASE = 'ease-[cubic-bezier(0.19,1,0.22,1)]';
+const WRAP = `ej-cursor group/c pointer-events-none fixed left-0 top-0 z-[2147483000] h-0 w-0 opacity-0 transition-opacity duration-[350ms]
+    will-change-transform [&.is-on]:opacity-100
+    [--ej-cursor:#FFDD4A] [--ej-cursor-rgb:255,221,74] [--ej-cursor-ink:#0D1224] [--ej-cursor-edge-rgb:13,18,36]
+    [html[data-theme=light]_&:not(.is-dark)]:[--ej-cursor:#2566E8] [html[data-theme=light]_&:not(.is-dark)]:[--ej-cursor-rgb:37,102,232]
+    [html[data-theme=light]_&:not(.is-dark)]:[--ej-cursor-ink:#fff]`;
+const DISC_OFF = 'group-[.is-badge]/c:!opacity-0 group-[.is-label]/c:!opacity-0'; // the discs replace dot and ring
+const RING = `absolute left-0 top-0 h-[38px] w-[38px] -translate-x-1/2 -translate-y-1/2 scale-[.2] rounded-full border-[1.5px] border-[color:var(--ej-cursor)] opacity-0
+    shadow-[0_0_0_1px_rgba(var(--ej-cursor-edge-rgb),0.16),inset_0_0_0_1px_rgba(var(--ej-cursor-edge-rgb),0.1),0_0_18px_rgba(var(--ej-cursor-rgb),0.35)]
+    transition-[transform,opacity] [transition-duration:.55s,.35s] ${EASE} motion-reduce:transition-none
+    group-[.is-drag]/c:opacity-100 group-[.is-link]/c:opacity-100
+    group-[.is-drag:not(.is-down)]/c:scale-100 group-[.is-link:not(.is-down)]/c:scale-100 group-[.is-down]/c:scale-[.82] ${DISC_OFF}`;
+const DOT = `absolute left-0 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[color:var(--ej-cursor)]
+    shadow-[0_0_0_1px_rgba(var(--ej-cursor-edge-rgb),0.28),0_0_14px_rgba(var(--ej-cursor-rgb),0.55),0_2px_8px_rgba(var(--ej-cursor-edge-rgb),0.14)]
+    transition-[width,height,opacity] [transition-duration:.45s,.45s,.3s] ${EASE} motion-reduce:transition-none
+    group-[.is-drag:not(.is-down)]/c:h-1.5 group-[.is-drag:not(.is-down)]/c:w-1.5 group-[.is-link:not(.is-down)]/c:h-1.5 group-[.is-link:not(.is-down)]/c:w-1.5
+    group-[.is-down]/c:h-[7px] group-[.is-down]/c:w-[7px] group-[.is-text]/c:opacity-0 ${DISC_OFF}`;
+// The disc with an icon (menu links); scaled and swapped by the Web Animations API.
+const BADGE = 'absolute -left-[39px] -top-[39px] grid h-[78px] w-[78px] scale-0 place-items-center rounded-full bg-[color:var(--ej-cursor)] text-[color:var(--ej-cursor-ink)] will-change-transform';
+const BADGE_ICON = 'invisible h-8 w-8 fill-none stroke-current stroke-[1.5] opacity-0 [grid-area:1/1] [stroke-linecap:round] [stroke-linejoin:round]';
+// The disc with words (project images).
+const LABEL = `absolute -left-[66px] -top-[66px] grid h-[132px] w-[132px] scale-0 place-items-center whitespace-nowrap rounded-full
+    bg-[color:var(--ej-cursor)] font-space_mono text-[11px] font-bold uppercase leading-none tracking-[0.14em] text-[color:var(--ej-cursor-ink)]
+    shadow-[0_10px_30px_rgba(var(--ej-cursor-edge-rgb),0.12)] transition-transform duration-500 ${EASE} will-change-transform motion-reduce:transition-none
+    group-[.is-label:not(.is-down)]/c:scale-100 group-[.is-label.is-down]/c:scale-90`;
+// Arrows either side of the ring (the draggable globe); they ease apart while the button is down.
+const ARROW = `absolute -top-2 h-4 w-4 fill-none stroke-[color:var(--ej-cursor)] stroke-[2.4] [stroke-linecap:round] [stroke-linejoin:round]
+    transition-transform duration-[550ms] ${EASE}`;
 
 const canUseCursor = () =>
     typeof window !== 'undefined' && window.matchMedia && matchMedia('(pointer: fine)').matches;
@@ -286,20 +322,20 @@ const Cursor = memo(function Cursor() {
 
     return createPortal(
         <>
-            <canvas ref={trailRef} className="ej-cursor-trail" aria-hidden="true" />
-            <div ref={wrapRef} className="ej-cursor" aria-hidden="true">
-                <span className="ej-cursor-ring" />
-                <span className="ej-cursor-dot" />
-                <span ref={badgeRef} className="ej-cursor-badge">
+            <canvas ref={trailRef} className="pointer-events-none fixed inset-0 z-[2147482000] h-screen w-screen" aria-hidden="true" />
+            <div ref={wrapRef} className={WRAP} aria-hidden="true">
+                <span className={RING} />
+                <span className={DOT} />
+                <span ref={badgeRef} className={BADGE}>
                     {ICON_NAMES.map((name) => (
-                        <svg key={name} viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>
+                        <svg key={name} viewBox="0 0 24 24" aria-hidden="true" className={BADGE_ICON}>{ICONS[name]}</svg>
                     ))}
                 </span>
-                <span className="ej-cursor-drag">
-                    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
-                    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+                <span className="absolute left-0 top-0 opacity-0 transition-opacity duration-300 group-[.is-drag]/c:opacity-100">
+                    <svg viewBox="0 0 24 24" className={`${ARROW} -left-[37px] group-[.is-drag.is-down]/c:-translate-x-[7px]`}><path d="M15 5l-7 7 7 7" /></svg>
+                    <svg viewBox="0 0 24 24" className={`${ARROW} left-[21px] group-[.is-drag.is-down]/c:translate-x-[7px]`}><path d="M9 5l7 7-7 7" /></svg>
                 </span>
-                <span ref={labelRef} className="ej-cursor-label" />
+                <span ref={labelRef} className={LABEL} />
             </div>
         </>,
         document.body

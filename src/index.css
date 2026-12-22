@@ -69,6 +69,15 @@ h1 {
     line-height: 1.1;
 }
 
+/* Custom cursor (components/Cursor): hide the system one everywhere except in text fields. */
+html.ej-cursor-on,
+html.ej-cursor-on * {
+    cursor: none !important;
+}
+html.ej-cursor-on :is(input:not([type="submit"]):not([type="checkbox"]), textarea, [contenteditable="true"]) {
+    cursor: text !important;
+}
+
 a,
 .wide-language {
     text-decoration: none !important;
