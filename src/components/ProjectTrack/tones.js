@@ -24,6 +24,14 @@ const TONES = {
         '--pj-glow-b': 'rgba(255, 221, 74, 0.07)',
         '--pj-spot': 'rgba(255, 221, 74, 0.1)',
         '--pj-lead': '#FFDD4A',
+        // ProjectTile: the number and role; its browser window's title bar, inactive dots, the
+        // blue the screenshot is toned to until the card is hovered, and what shows around a mockup.
+        '--pj-num': '#FFDD4A',
+        '--pj-role': '#D8E3FB',
+        '--pj-chrome': 'rgba(8, 11, 23, 0.7)',
+        '--pj-dot': 'rgba(238, 243, 253, 0.18)',
+        '--pj-tint': '#2566E8',
+        '--pj-art-bg': 'radial-gradient(90% 85% at 50% 15%, #1B4396 0%, #111F43 55%, #080B17 100%)',
     },
     light: {
         ...shared,
@@ -39,6 +47,12 @@ const TONES = {
         '--pj-glow-b': 'rgba(81, 133, 237, 0.08)',
         '--pj-spot': 'rgba(37, 102, 232, 0.07)',
         '--pj-lead': '#81A6F2',
+        '--pj-num': '#2566E8',
+        '--pj-role': '#16306B',
+        '--pj-chrome': '#EEF3FD',
+        '--pj-dot': 'rgba(13, 18, 36, 0.16)',
+        '--pj-tint': '#2566E8',
+        '--pj-art-bg': 'radial-gradient(90% 85% at 50% 15%, #fff 0%, #EEF3FD 55%, #D8E3FB 100%)',
     },
 };
 

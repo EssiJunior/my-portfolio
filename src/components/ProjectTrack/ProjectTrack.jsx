@@ -84,7 +84,7 @@ const ProjectTrack = memo(function ProjectTrack({ id, title, lede, items, level 
             section.style.height = `${Math.round(window.innerHeight + dist.current + extra)}px`;
             update();
         };
-        // Short screens: shrink the screenshot area until the cards fit under the heading row,
+        // Short screens: shrink the cards' browser window until the cards fit under the heading row,
         // so the pinned view keeps its bottom margin instead of running off the screen.
         const fit = () => {
             const pin = pinRef.current, head = headRef.current;
@@ -94,7 +94,7 @@ const ProjectTrack = memo(function ProjectTrack({ id, title, lede, items, level 
                 - head.offsetHeight - (parseFloat(cs.rowGap) || 0);
             const over = track.offsetHeight - room;
             const art = track.querySelector('.pj-card:not(.is-open) .pj-art');
-            if (over > 0 && art) section.style.setProperty('--pj-art', `${Math.max(170, art.offsetHeight - over)}px`);
+            if (over > 0 && art) section.style.setProperty('--pj-art', `${Math.max(110, art.offsetHeight - over)}px`);
         };
         const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
         const onViewScroll = () => {

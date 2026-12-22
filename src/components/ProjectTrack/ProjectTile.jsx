@@ -3,14 +3,20 @@ import { memo, useEffect, useId, useLayoutEffect, useRef, useState } from 'react
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 
+// HOOKS
+import { useTheme } from 'styled-components';
+
 // UTILS
 import { pjFocus } from './tones';
 
 /*
- * A project card on /projects, built like a poster: the screenshot fills the top of the card and
- * the number, role and name sit on it, over a navy scrim that is near-solid wherever there is
- * text (white on it stays above 12:1 whatever the screenshot shows). The picture area is dark in
- * both themes. Below: the description, the stack on one row, and the links.
+ * A project card on /projects. Text first: the number and role, the name, the description. Below
+ * it, the project's site in a small browser window, then the stack and the links.
+ * The window starts "inactive": grey dots and the screenshot toned to Essi blue, so every card
+ * reads the same whatever the site looks like. Hovering the card (or focusing inside it) makes
+ * it active: it lifts a little, its dots light up, the colours come back and the page scrolls
+ * slowly inside it, as if browsing the site. Screens without hover show it active all the time.
+ * Colours: --pj-* in tones.js.
  */
 
 // Long descriptions get a wider card.
@@ -58,21 +64,35 @@ const ToolChip = ({ tool }) =>
         <li className={`${chip} ${mono} whitespace-nowrap`}>{tool?.label}</li>
     );
 
+// Active = hover or focus inside the card (group-hover/card + group-focus-within/card). The
+// inactive look only applies where hover exists ([@media(hover:hover)]:), so touch screens always
+// see the active one. Classes are written out in full: Tailwind only generates what it can read.
+// The dots, inactive grey, active lit:
+const DOTS = [
+    'bg-red group-hover/card:bg-red group-focus-within/card:bg-red',
+    'bg-tertiary group-hover/card:bg-tertiary group-focus-within/card:bg-tertiary',
+    'bg-green group-hover/card:bg-green group-focus-within/card:bg-green',
+];
+
+// The site's address, as the window's title: "expert-link.essijunior.com".
+const host = (url) => {
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+};
+
 const Shot = ({ project, t }) => {
     if (!project.image) {
         // No screenshot yet: the project's name as a component tag, in the site's code style.
         return (
-            <div className="absolute inset-0 grid place-items-center pb-20" aria-hidden="true">
-                <code className="font-space_mono text-[clamp(14px,1.3vw,18px)] text-[#81A6F2]">&lt;{project.name.replace(/[^A-Za-z0-9]+/g, '')} /&gt;</code>
+            <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
+                <code className="font-space_mono text-[clamp(14px,1.3vw,18px)] text-[color:var(--pj-muted)]">&lt;{project.name.replace(/[^A-Za-z0-9]+/g, '')} /&gt;</code>
             </div>
         );
     }
-    // A capture of the live site (1200x750) spans the full width, pinned to the top: nothing is
-    // cropped at the sides, and any height left below it lies under the solid title band.
-    // An older device mockup (`mockup`, or `preferImage` for a site that has changed since) is
-    // shown whole, on the blue glow, above the title band.
+    // A capture of the live site (1200x750) covers the window, top first; when active it slides
+    // to its bottom, like scrolling the page. An older device mockup (`mockup`, or `preferImage`
+    // for a site that has changed since) is shown whole on the glow and rises a little instead.
     const contained = project.mockup || project.preferImage;
-    const zoom = 'transition-transform duration-[900ms] ease-[var(--pj-ease)] group-hover/card:scale-[1.04] motion-reduce:transition-none';
+    const colour = '[@media(hover:hover)]:grayscale group-hover/card:grayscale-0 group-focus-within/card:grayscale-0';
     const img = (
         <img
             src={project.image}
@@ -80,11 +100,15 @@ const Shot = ({ project, t }) => {
             loading="lazy"
             decoding="async"
             className={contained
-                ? `max-h-full max-w-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,.45)] ${zoom}`
-                : `absolute inset-x-0 top-0 h-auto w-full origin-top ${zoom}`}
+                ? `max-h-full max-w-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,.35)] ${colour}
+                    transition-[transform,filter] duration-700 ease-[var(--pj-ease)] motion-reduce:!transform-none
+                    group-hover/card:-translate-y-1 group-hover/card:scale-[1.03] group-focus-within/card:-translate-y-1 group-focus-within/card:scale-[1.03]`
+                : `absolute inset-0 h-full w-full object-cover object-top ${colour}
+                    transition-[object-position,filter] duration-[2600ms,700ms] ease-[cubic-bezier(.45,0,.2,1),ease]
+                    group-hover/card:object-bottom group-focus-within/card:object-bottom motion-reduce:!object-top`}
         />
     );
-    const cls = `absolute inset-0 ${contained ? 'grid place-items-center px-[7%] pb-[92px] pt-[5%]' : 'block'}`;
+    const cls = `absolute inset-0 ${contained ? 'grid place-items-center px-[8%] py-[6%]' : 'block'}`;
     if (!project.demo) return <div className={cls}>{img}</div>;
     return (
         <a
@@ -100,6 +124,51 @@ const Shot = ({ project, t }) => {
         </a>
     );
 };
+
+// The site in a small browser window. Only its chrome (dots and address) stays when "Read more" is open.
+const CHROME = 34; // px, the title bar
+const Window = ({ project, t, open, sliding, dark }) => (
+    // `pj-art` is a hook for ProjectTrack's fit(); --pj-art is set by it on short screens.
+    <div
+        style={open ? { height: CHROME + 2 } : undefined}
+        className={`pj-art relative flex-none overflow-hidden rounded-[14px] border border-[color:var(--pj-line-2)] bg-[color:var(--pj-chrome)]
+            transition-[transform,box-shadow${sliding ? ',height' : ''}] duration-700 ease-[var(--pj-ease)] motion-reduce:transition-none
+            group-hover/card:-translate-y-1 group-hover/card:shadow-[0_26px_44px_-26px_rgba(8,11,23,.6)]
+            group-focus-within/card:-translate-y-1 group-focus-within/card:shadow-[0_26px_44px_-26px_rgba(8,11,23,.6)] motion-reduce:!transform-none
+            h-[var(--pj-art,clamp(150px,27vh,240px))] max-sm:h-[var(--pj-art,clamp(140px,24vh,200px))]`}
+    >
+        <div className="flex items-center gap-3 border-b border-[color:var(--pj-line)] px-3.5" style={{ height: CHROME }}>
+            <span className="flex flex-none gap-1.5" aria-hidden="true">
+                {DOTS.map((lit) => (
+                    <i
+                        key={lit}
+                        className={`h-2 w-2 rounded-full ${lit} [@media(hover:hover)]:bg-[color:var(--pj-dot)]
+                            transition-colors duration-500 motion-reduce:transition-none`}
+                    />
+                ))}
+            </span>
+            {project.demo && (
+                <span className="truncate font-space_mono text-[11px] leading-none text-[color:var(--pj-muted)]">{host(project.demo)}</span>
+            )}
+        </div>
+        {/* The page. isolate: the tint blends with the screenshot only. */}
+        <div
+            data-cursor-dark={dark ? '' : undefined}
+            className="absolute inset-x-0 bottom-0 isolate overflow-hidden bg-[image:var(--pj-art-bg)]"
+            style={{ top: CHROME }}
+        >
+            <Shot project={project} t={t} />
+            {project.image && (
+                <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 bg-[color:var(--pj-tint)] mix-blend-color opacity-0 [@media(hover:hover)]:opacity-100
+                        group-hover/card:opacity-0 group-focus-within/card:opacity-0
+                        transition-opacity duration-700 motion-reduce:transition-none`}
+                />
+            )}
+        </div>
+    </div>
+);
 
 // The stack on one row: as many chips as fit, then "+N" (its tooltip names the rest).
 // To measure, the row renders every chip once (before paint) and keeps those that fit; it
@@ -149,17 +218,16 @@ function Stack({ tools }) {
 
 const ProjectTile = memo(function ProjectTile({ project, index }) {
     const { t } = useTranslation();
+    const theme = useTheme();
     const [open, setOpen] = useState(false);
     const [clamped, setClamped] = useState(false);
-    const [band, setBand] = useState(0);
-    // True only while "Read more" opens or closes the picture. The height must not animate at
-    // any other time: ProjectTrack's fit() reads it to size the picture on short screens, and a
+    // True only while "Read more" opens or closes the window. The height must not animate at
+    // any other time: ProjectTrack's fit() reads it to size the window on short screens, and a
     // height still mid-transition made fit() and the transition chase each other forever.
     const [sliding, setSliding] = useState(false);
     const slideTimer = useRef(0);
     useEffect(() => () => clearTimeout(slideTimer.current), []);
     const descRef = useRef(null);
-    const bandRef = useRef(null);
     const descId = useId();
     const wide = project.description.length > WIDE_FROM;
 
@@ -174,12 +242,11 @@ const ProjectTile = memo(function ProjectTile({ project, index }) {
         return () => ro.disconnect();
     }, [open]);
 
-    // Reading more shrinks the picture to the title band, to make room for the text.
+    // Reading more folds the window down to its title bar, to make room for the text.
     const toggle = () => {
-        if (!open) setBand(Math.ceil((bandRef.current?.offsetHeight || 60) + 36));
         setSliding(true);
         clearTimeout(slideTimer.current);
-        slideTimer.current = setTimeout(() => setSliding(false), 650);
+        slideTimer.current = setTimeout(() => setSliding(false), 750);
         setOpen((o) => !o);
     };
 
@@ -194,9 +261,9 @@ const ProjectTile = memo(function ProjectTile({ project, index }) {
         text-[color:var(--pj-text)] transition-colors duration-300 hover:border-[color:var(--pj-accent)] hover:text-[color:var(--pj-text)] motion-reduce:transition-none ${pjFocus}`;
 
     return (
-        // `pj-card`, `is-open` and `pj-art` are hooks for ProjectTrack's fit(), not styles.
+        // `pj-card` and `is-open` are hooks for ProjectTrack's fit(), not styles.
         <article
-            className={`pj-card group/card relative flex flex-none snap-start flex-col overflow-hidden rounded-[26px]
+            className={`pj-card group/card relative flex flex-none snap-start flex-col overflow-hidden rounded-[26px] p-5
                 border border-[color:var(--pj-line)] bg-[color:var(--pj-panel)] shadow-[inset_0_1px_rgba(255,255,255,.04)] backdrop-blur-[14px]
                 transition-[border-color,box-shadow] duration-500 ease-[var(--pj-ease)] motion-reduce:transition-none
                 hover:border-[color:var(--pj-line-2)] hover:shadow-[0_40px_90px_-40px_rgba(8,11,23,.6),inset_0_1px_rgba(255,255,255,.06)]
@@ -211,57 +278,46 @@ const ProjectTile = memo(function ProjectTile({ project, index }) {
                     bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,0%),var(--pj-spot),transparent_60%)]"
             />
 
-            {/* The picture. --pj-art: set by ProjectTrack on short screens. */}
-            <div
-                data-cursor-dark
-                style={open ? { height: band } : undefined}
-                className={`pj-art relative z-[1] flex-none overflow-hidden
-                    bg-[radial-gradient(90%_85%_at_50%_15%,#1B4396_0%,#111F43_55%,#080B17_100%)]
-                    ${sliding ? 'transition-[height] duration-[600ms] ease-[var(--pj-ease)] motion-reduce:transition-none' : ''}
-                    h-[var(--pj-art,clamp(220px,38vh,320px))] max-sm:h-[var(--pj-art,clamp(210px,30vh,260px))]`}
-            >
-                <Shot project={project} t={t} />
-
-                {project.inProgress && (
-                    <span className={`absolute left-4 top-4 z-[2] inline-flex transition-opacity duration-300 ${open ? 'opacity-0' : ''} items-center gap-2 rounded-full bg-[#080B17]/[.86] py-[5px] pl-2 pr-2.5 tracking-[0.04em] text-white backdrop-blur-sm ${mono}`}>
-                        <i aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-tertiary shadow-[0_0_0_3px_rgba(251,184,99,.22)] animate-pj-pulse motion-reduce:animate-none" />
-                        {t('in_progress')}
-                    </span>
-                )}
-
-                {/* The title band: the scrim fades in above the text and is near-solid behind it. */}
-                <div
-                    className={`pointer-events-none absolute inset-x-0 bottom-0 z-[1] px-5 pb-4 transition-[padding] duration-[600ms] motion-reduce:transition-none ${open
-                        ? 'bg-[#080B17]/[.96] pt-5'
-                        : 'bg-[linear-gradient(to_top,#080B17_0%,rgba(8,11,23,.94)_50%,rgba(8,11,23,0)_100%)] pt-16'}`}
-                >
-                    <div ref={bandRef}>
-                        <p className={`m-0 flex items-baseline gap-3 tracking-[0.08em] ${mono}`}>
-                            <span className="font-bold text-[#FFDD4A]" aria-hidden="true">{pad(index + 1)}</span>
-                            <span className="text-[#D8E3FB]">{project.role}</span>
-                        </p>
-                        <h3 className="m-0 mt-1.5 font-plus_jakarta_sans text-[clamp(21px,1.75vw,27px)] font-bold leading-[1.1] tracking-[-0.03em] text-white
-                            [text-shadow:0_1px_12px_rgba(8,11,23,.6)]">
-                            {project.name}
-                        </h3>
-                    </div>
+            <div className="relative z-[1] flex min-h-0 flex-1 flex-col">
+                <div className="flex min-h-[26px] items-center gap-3">
+                    <p className={`m-0 flex min-w-0 items-baseline gap-3 tracking-[0.08em] ${mono}`}>
+                        <span className="font-bold text-[color:var(--pj-num)]" aria-hidden="true">{pad(index + 1)}</span>
+                        <span className="truncate text-[color:var(--pj-role)]">{project.role}</span>
+                    </p>
+                    {project.inProgress && (
+                        <span className={`ml-auto inline-flex flex-none items-center gap-2 rounded-full bg-[#080B17]/[.86] py-[5px] pl-2 pr-2.5 tracking-[0.04em] text-white ${mono}`}>
+                            <i aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-tertiary shadow-[0_0_0_3px_rgba(251,184,99,.22)] animate-pj-pulse motion-reduce:animate-none" />
+                            {t('in_progress')}
+                        </span>
+                    )}
                 </div>
-            </div>
 
-            <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-3.5 px-5 pb-5 pt-4">
-                <p
-                    id={descId}
-                    ref={descRef}
-                    className={`m-0 max-w-[62ch] text-[15px] leading-[1.55] text-[color:var(--pj-soft)] max-sm:text-sm ${open
-                        ? 'min-h-0 overflow-auto'
-                        : 'line-clamp-2 [@media(min-height:860px)]:line-clamp-3'}`}
-                >
-                    {project.description}
-                </p>
+                <h3 className="m-0 mt-2 font-plus_jakarta_sans text-[clamp(22px,1.9vw,28px)] font-bold leading-[1.1] tracking-[-0.03em] text-[color:var(--pj-text)]">
+                    {project.name}
+                </h3>
 
-                <Stack tools={project.tools} />
+                {/* Takes the card's spare height, so the windows line up along a row. */}
+                <div className="mt-2.5 flex min-h-0 flex-1 flex-col">
+                    <p
+                        id={descId}
+                        ref={descRef}
+                        className={`m-0 max-w-[62ch] text-[15px] leading-[1.55] text-[color:var(--pj-soft)] max-sm:text-sm ${open
+                            ? 'min-h-0 overflow-auto'
+                            : 'line-clamp-2 [@media(min-height:860px)]:line-clamp-3'}`}
+                    >
+                        {project.description}
+                    </p>
+                </div>
 
-                <div className="flex items-center justify-between gap-4">
+                <div className="mt-4">
+                    <Window project={project} t={t} open={open} sliding={sliding} dark={theme.tag === 'dark'} />
+                </div>
+
+                <div className="mt-4">
+                    <Stack tools={project.tools} />
+                </div>
+
+                <div className="mt-3.5 flex items-center justify-between gap-4">
                     <div className="flex flex-wrap gap-x-[18px] gap-y-1.5">
                         {project.demo && (
                             <a href={project.demo} target="_blank" rel="noreferrer" className={link}>
@@ -297,6 +353,7 @@ const ProjectTile = memo(function ProjectTile({ project, index }) {
 Tip.propTypes = { children: PropTypes.node, hidden: PropTypes.bool, end: PropTypes.bool };
 ToolChip.propTypes = { tool: PropTypes.object };
 Shot.propTypes = { project: PropTypes.object.isRequired, t: PropTypes.func.isRequired };
+Window.propTypes = { project: PropTypes.object.isRequired, t: PropTypes.func.isRequired, open: PropTypes.bool, sliding: PropTypes.bool, dark: PropTypes.bool };
 Stack.propTypes = { tools: PropTypes.array.isRequired };
 ProjectTile.propTypes = { project: PropTypes.object.isRequired, index: PropTypes.number.isRequired };
 
