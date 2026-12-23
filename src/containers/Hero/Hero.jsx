@@ -1,135 +1,207 @@
 // REACT COMPONENTS IMPORTS
+import { memo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ScrollParallax } from "react-just-parallax";
 import { useTheme } from "styled-components";
+import { motion, useReducedMotion } from "framer-motion";
+import PropTypes from "prop-types";
 
 // CUSTOMIZED COMPONENTS
-import Typography from "@/components/Typography/Typography";
-import Button from "@/components/Button/Button";
+import Letters from "@/components/Letters";
 
 // UTILITIES
 import { themeProps } from "@/utils/prop-types";
-import { social, tech } from "@/utils/utilities";
 
 // ASSETS
-import { EmailSharp, WorkHistory } from "@mui/icons-material";
-import { profile } from "@/assets/profile";
+import { ArrowOutward } from "@mui/icons-material";
+import { hero } from "@/assets/profile";
 
-// STYLES
-import "./hero.css";
-import { memo } from "react";
-import { yearsOfExp } from "../../utils";
-import { Tooltip } from "@mui/material";
-import FloatingCard from "../../components/FloatingCard";
-import PingIndicator from "../../components/PingIndicator";
+/*
+ * The home hero, as a poster: five columns ruled with dotted lines, the services at their feet
+ * and the career span (2021 to this year) running up two of them. In the middle, a block of small
+ * print sits under a photo of Essi (assets/profile/hero.webp, 3:4) stuck on like a polaroid: drag it away (or press it) to read.
+ * A heavy rule, then the page's h1 in two big lines, with the contact link at the end.
+ *
+ * Colours are CSS variables per theme (navy with yellow in the dark theme, Essi blue with navy
+ * in the light one). data-header-dark: the hero is dark in both themes, so the header keeps its
+ * light logo and icons over it.
+ */
+const TONES = {
+  dark: {
+    "--hr-bg": "#0D1224",
+    "--hr-ink": "#FFFFFF",
+    "--hr-soft": "rgba(255,255,255,.62)",
+    "--hr-rule": "rgba(255,255,255,.26)",
+    "--hr-cta": "#FFDD4A",
+    "--hr-cta-ink": "#0D1224",
+  },
+  light: {
+    "--hr-bg": "#2566E8",
+    "--hr-ink": "#FFFFFF",
+    "--hr-soft": "rgba(255,255,255,.82)",
+    "--hr-rule": "rgba(255,255,255,.42)",
+    "--hr-cta": "#0D1224",
+    "--hr-cta-ink": "#FFFFFF",
+  },
+};
+
+const START_YEAR = 2021;
+
+// Holds its mount animations while the first-load veil is down (html.ej-hold, see utils/veil.js).
+const HOLD = "[.ej-hold_&]:[animation-play-state:paused] motion-reduce:animate-none";
+
+// A cell of the column grid: dotted rule on its left (but the first), a year on top, a service below.
+const Column = ({ first = false, year, label }) => (
+  <div
+    className={`hidden min-h-0 flex-col justify-between px-3 pb-4 pt-2 web:flex ${
+      first ? "" : "border-l-2 border-dotted border-[color:var(--hr-rule)]"
+    }`}
+  >
+    {year ? (
+      <span
+        aria-hidden="true"
+        className="self-start font-space_mono text-sm tracking-[.08em] text-[color:var(--hr-soft)] [writing-mode:vertical-rl] rotate-180"
+      >
+        {year}
+      </span>
+    ) : (
+      <span />
+    )}
+    {label ? <span className="text-[15px] leading-tight text-[color:var(--hr-soft)]">{label}</span> : <span />}
+  </div>
+);
+
+Column.propTypes = {
+  first: PropTypes.bool,
+  year: PropTypes.number,
+  label: PropTypes.string,
+};
 
 const Hero = memo(function Hero() {
   const theme = useTheme();
   const { t } = useTranslation();
+  const reduce = useReducedMotion();
+  const sectionRef = useRef(null);
+  const dragged = useRef(false);
+  const [moved, setMoved] = useState(false);
 
-  // data-header-dark: in the light theme the top of the hero is Essi blue, so the header
-  // switches to its light logo and icons over it.
+  const services = [t("hr_s1"), t("hr_s2"), t("hr_s3"), t("hr_s4")];
+  const thisYear = new Date().getFullYear();
+
+  // A press moves the photo aside (or back); a drag leaves it where it was dropped.
+  const onPress = () => {
+    if (dragged.current) return;
+    setMoved((m) => !m);
+  };
+
   return (
-    <section className={`overflow-hidden container hero ${theme.hero.gradient}`} data-header-dark={theme.tag === 'light' ? '' : undefined}>
-      <div className="container-hero h-full w-full grid grid-cols-1 md:grid-cols-[2fr_1fr] web:grid-cols-2 py-12">
-        <div className="brand flex flex-col justify-center items-start p-16 max-sm:px-8 max-md:items-center [&>p]:max-md:text-center [&>h1]:max-md:text-center [&>p]:max-md:!w-[90%] [&>h1]:max-md:!w-[90%]" style={{ color: theme.colors.text }}>
-          <Typography
-            text={t("present")}
-            style={{ fontSize: "1.25rem" }}
-            className="font-space_mono" />
-          <Typography
-            as="h1"
-            text={t("me")}
-            style={{ fontSize: "2.75rem", fontWeight: "700", color: "white", lineHeight: "normal" }}
-            className="font-space_mono"
-          />
-          <Typography
-            text={t("intro")}
-            className="font-space_mono !mb-12" />
+    <section
+      ref={sectionRef}
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--hr-bg)] px-5 pb-6 pt-24 text-[color:var(--hr-ink)] sm:px-8 web:px-12 web:pb-8 web:pt-24"
+      style={TONES[theme.tag] || TONES.dark}
+      data-header-dark=""
+      data-cursor-dark=""
+    >
+      {/* The column grid: on wide screens, five ruled columns with the small print in the middle */}
+      <div className="grid flex-1 grid-cols-1 web:grid-cols-[1fr_1fr_minmax(20rem,1.3fr)_1fr_1fr]">
+        <Column first label={services[0]} />
+        <Column year={START_YEAR} label={services[1]} />
 
-          <div className="more flex-wrap">
-            <Link to="/contact">
-              <Button
-                text={t("contactMe")}
-                bg={theme.tag === "light" ? "black" : "white"}
-                color={theme.tag === "light" ? "white" : "black"}
-                icon={
-                  <EmailSharp
-                    sx={{ color: theme.tag === "light" ? "white" : "black" }}
-                  />
-                }
-              />
-            </Link>
-            <Link to="/projects">
-              <Button
-                text={t("download")}
-                bg={theme.tag === "light" ? "black" : "white"}
-                color={theme.tag === "light" ? "white" : "black"}
-                icon={
-                  <WorkHistory
-                    sx={{ color: theme.tag === "light" ? "white" : "black" }}
-                  />
-                }
-                margin="0 0 0 1rem"
-              />
-            </Link>
+        <div className="flex items-center justify-center border-dotted border-[color:var(--hr-rule)] py-10 web:border-l-2 web:px-6 web:py-6">
+          <div className="relative w-full max-w-[20rem]">
+            <p className="text-justify font-space_mono text-[11.5px] uppercase leading-[1.6] tracking-[.02em] [hyphens:auto]">
+              {t("hr_note")}
+            </p>
+
+            {/* The sticker. Its wrapper drops it in once; framer-motion owns the button's own transform. */}
+            <div className={`pointer-events-none absolute inset-0 flex items-center justify-center animate-hr-drop ${HOLD}`}>
+              <motion.button
+                type="button"
+                aria-label={t("hr_move")}
+                aria-pressed={moved}
+                onClick={onPress}
+                onPointerDown={() => (dragged.current = false)}
+                onDragStart={() => (dragged.current = true)}
+                drag
+                dragConstraints={sectionRef}
+                dragElastic={0.12}
+                dragMomentum={false}
+                initial={false}
+                animate={moved ? { x: "92%", y: "18%", rotate: 9 } : { x: 0, y: 0, rotate: -5 }}
+                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 170, damping: 20 }}
+                whileHover={reduce ? undefined : { scale: 1.03 }}
+                whileDrag={{ scale: 1.06, cursor: "grabbing" }}
+                className="group/sticker pointer-events-auto relative w-[11.5rem] cursor-grab touch-none bg-white p-2.5 pb-9 shadow-[0_22px_45px_-14px_rgba(0,0,0,.6)] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFDD4A] sm:w-[13rem]"
+              >
+                <img
+                  src={hero}
+                  alt=""
+                  width="600"
+                  height="800"
+                  fetchPriority="high"
+                  decoding="async"
+                  draggable="false"
+                  className="block aspect-[3/4] w-full select-none object-cover"
+                />
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 -rotate-[4deg] whitespace-nowrap bg-[#FFDD4A] px-3 py-1 font-space_mono text-[11px] font-bold text-[#0D1224] shadow-[0_2px_6px_rgba(0,0,0,.25)]">
+                  {moved ? t("hr_back") : t("hr_tape")}
+                </span>
+              </motion.button>
+            </div>
           </div>
         </div>
 
-        <div className="actions relative">
-          <img
-            src={profile}
-            alt="Portrait of Essi Junior, full-stack developer"
-            width="797"
-            height="797"
-            fetchPriority="high"
-            decoding="async"
-            style={{
-              contentVisibility: "auto",
-              containIntrinsicSize: "797px 797px",
-            }}
-          />
+        <Column label={services[2]} />
+        <Column year={thisYear} label={services[3]} />
 
-          <ScrollParallax isAbsolutelyPositioned>
-            <ul
-              className={`absolute left-1/2 -translate-x-1/2  -bottom-[2rem] px-1 py-1 bg-primary/30 backdrop-blur border ${theme.hero.glass} rounded-xl flex`}
+        {/* Small screens: the services as a list under the small print */}
+        <ul className="grid grid-cols-2 border-t-2 border-dotted border-[color:var(--hr-rule)] web:hidden">
+          {services.map((s, i) => (
+            <li
+              key={s}
+              className={`px-1 py-3 text-sm text-[color:var(--hr-soft)] ${i % 2 ? "border-l-2 border-dotted border-[color:var(--hr-rule)] pl-3" : ""}`}
             >
-              {tech.map((elt, index) => (
-                <Tooltip title={elt.label} key={index} placement="top" arrow>
-                  <li className="p-3 text-white">
-                    {elt.icon}
-                  </li>
-                </Tooltip>
-              ))}
-            </ul>
-          </ScrollParallax>
-          <ScrollParallax isAbsolutelyPositioned>
-            <div
-              className={` absolute left-[3rem] -top-0 px-1 py-1 bg-primary/30 backdrop-blur border ${theme.hero.glass} rounded-xl flex`}
-            >
-              {social.map((elt, i) => {
-                return (
-                  <a
-                    aria-label={"Essi Junior's " + elt.name + " link"}
-                    key={i}
-                    href={elt.link}
-                    target="_blank"
-                    className={`p-2 transition-all text-white hover:scale-125 duration-300`}
-                  >
-                    {elt.icon}
-                  </a>
-                );
-              })}
-            </div>
-          </ScrollParallax>
-          <FloatingCard>
-            <p className="relative p-1">
-              <b>{yearsOfExp}</b> {t("yearsOfExp")}
-              <PingIndicator/>
-            </p>
-          </FloatingCard>
-        </div>
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div aria-hidden="true" className="h-1.5 w-full bg-[var(--hr-ink)] web:h-2" />
+
+      <div className="flex flex-wrap items-end justify-start gap-x-8 gap-y-5 pt-4 web:pt-5">
+        <h1 className="m-0 font-plus_jakarta_sans text-[clamp(2.5rem,5.6vw,6.75rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-[color:var(--hr-ink)]">
+          <span className="block overflow-hidden pb-[.06em]">
+            <span className={`block animate-ph-rise ${HOLD}`}>{t("hr_l1")}</span>
+          </span>
+          <span className="block overflow-hidden pb-[.06em]">
+            <span className={`block animate-ph-rise [animation-delay:.12s] ${HOLD}`}>{t("hr_l2")}</span>
+          </span>
+        </h1>
+
+        <Link
+          to="/contact"
+          className="group/cta mb-[.6em] inline-flex flex-none items-stretch bg-[var(--hr-cta)] !text-base !font-bold text-[color:var(--hr-cta-ink)] hover:!text-[color:var(--hr-cta-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFDD4A] web:!text-lg"
+        >
+          <span className="flex items-center px-5 py-4 font-space_mono web:px-7 web:py-5">
+            {/* One line tall and clipped: the word rolls out upward while its copy rolls in from below */}
+            <span className="relative block overflow-hidden pb-[.12em] leading-[1.15]">
+              <span className="block" aria-hidden="true">
+                <Letters text={t("contactMe")} className="group-hover/cta:-translate-y-[135%] group-focus-visible/cta:-translate-y-[135%]" />
+              </span>
+              <span className="absolute left-0 top-0 block" aria-hidden="true">
+                <Letters text={t("contactMe")} className="translate-y-[135%] group-hover/cta:translate-y-0 group-focus-visible/cta:translate-y-0" />
+              </span>
+              <span className="sr-only">{t("contactMe")}</span>
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="grid w-14 place-items-center border-l-2 border-[color:var(--hr-bg)] web:w-16"
+          >
+            <ArrowOutward className="transition-transform duration-300 group-hover/cta:rotate-45 motion-reduce:transition-none" />
+          </span>
+        </Link>
       </div>
     </section>
   );

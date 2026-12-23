@@ -25,7 +25,7 @@ export const defaultLottieOptions = (lottie) => {
 
 export const social = [
     {
-        "name": "Github",
+        "name": "GitHub",
         "link": 'https://github.com/EssiJunior',
         "icon": <GitHub size={30} />
     },
