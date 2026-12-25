@@ -13,7 +13,7 @@ import "@/i18n";
 import Letters from "@/components/Letters";
 
 // ASSETS
-import { logoOnDark, logoOnLight } from "@/assets/logo";
+import { logoOnDark, logoOnLight, logoWhite } from "@/assets/logo";
 
 // UTILITIES
 import { themeProps } from "@/utils/prop-types";
@@ -194,8 +194,8 @@ const Navbar = memo(function Navbar({ themeToggler }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Like the reference header: over a dark section (the blue light-theme hero) the logo and
-  // icons switch to their light versions. Only while the header is transparent (not scrolled).
+  // Like the reference header: over a dark section (the blue light-theme hero and contact
+  // section) the logo turns all white (its blue icon would vanish) and the icons light. Only while the header is transparent (not scrolled).
   useEffect(() => {
     let raf = 0;
     const overDark = (el) => {
@@ -251,7 +251,7 @@ const Navbar = memo(function Navbar({ themeToggler }) {
       >
         <Link to="/" className="ej-logo block h-9 w-auto max-[759px]:h-8 max-[380px]:h-[30px]" ref={logoRef}>
           <img
-            src={isLight && !tone.logo ? logoOnLight : logoOnDark}
+            src={isLight ? (tone.logo ? logoWhite : logoOnLight) : logoOnDark}
             alt="Essi Junior, home"
             loading="eager"
             height="36"
