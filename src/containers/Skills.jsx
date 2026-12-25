@@ -1,9 +1,8 @@
 // REACT COMPONENTS
-import { memo } from 'react'
+import { memo, useEffect, useRef } from 'react'
 import { useTranslation } from "react-i18next";
-import Marquee from "react-fast-marquee";
 import { useTheme } from 'styled-components'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from 'framer-motion'
 import PropTypes from 'prop-types'
 
 // CUSTOMIZED COMPONENTS
@@ -29,6 +28,89 @@ Wordmark.propTypes = {
     className: PropTypes.string,
 };
 
+// The drifting row. It moves left at DRIFT px/s, eases to a stop under the pointer, and can be
+// dragged (mouse or touch) and flung: on release it keeps the flick's speed, which then settles
+// back to the drift. Two copies of the list loop seamlessly (x wraps over one copy's width).
+// touch-action: pan-y leaves vertical swipes to the page.
+const DRIFT = -40;       // px/s, leftward
+const SETTLE = 500;      // ms: how quickly a fling (or a stop) eases to the target speed
+
+const DragMarquee = ({ items }) => {
+    const x = useMotionValue(0);
+    const copyRef = useRef(null);
+    const width = useRef(0);
+    const speed = useRef(DRIFT);
+    const hover = useRef(false);
+    const drag = useRef(null); // { x, t, v } while a pointer holds the row
+
+    useEffect(() => {
+        const measure = () => { width.current = copyRef.current?.offsetWidth || 0; };
+        measure();
+        const ro = new ResizeObserver(measure);
+        if (copyRef.current) ro.observe(copyRef.current);
+        return () => ro.disconnect();
+    }, []);
+
+    const wrap = (v) => {
+        const w = width.current;
+        return w ? (((v % w) + w) % w) - w : v;
+    };
+
+    useAnimationFrame((_, delta) => {
+        if (drag.current) return;
+        const target = hover.current ? 0 : DRIFT;
+        speed.current += (target - speed.current) * (1 - Math.exp(-delta / SETTLE));
+        x.set(wrap(x.get() + (speed.current * delta) / 1000));
+    });
+
+    const onDown = (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { x: e.clientX, t: performance.now(), v: 0 };
+    };
+    const onMove = (e) => {
+        const d = drag.current;
+        if (!d) return;
+        const now = performance.now();
+        const dx = e.clientX - d.x;
+        const dt = Math.max(1, now - d.t);
+        d.v = 0.8 * ((dx / dt) * 1000) + 0.2 * d.v; // px/s, smoothed
+        d.x = e.clientX; d.t = now;
+        x.set(wrap(x.get() + dx));
+    };
+    const onUp = () => {
+        const d = drag.current;
+        if (!d) return;
+        // A pause before letting go means no fling.
+        const still = performance.now() - d.t > 80;
+        speed.current = still ? 0 : Math.max(-3000, Math.min(3000, d.v));
+        drag.current = null;
+    };
+
+    return (
+        <div
+            className="cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing"
+            data-cursor-drag="on"
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') hover.current = true; }}
+            onPointerLeave={() => { hover.current = false; }}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+        >
+            <motion.div className="flex w-max py-3" style={{ x }}>
+                {[0, 1].map((copy) => (
+                    <div key={copy} ref={copy === 0 ? copyRef : undefined} className="flex">
+                        {items.map((skill) => <Wordmark key={skill.id} skill={skill} className="mr-16 sm:mr-24" />)}
+                    </div>
+                ))}
+            </motion.div>
+        </div>
+    );
+};
+
+DragMarquee.propTypes = { items: PropTypes.array.isRequired };
+
 const Skills = memo(function Skills({ skillsRef }) {
     const theme = useTheme()
     const {t} = useTranslation();
@@ -42,7 +124,7 @@ const Skills = memo(function Skills({ skillsRef }) {
             <PrimaryHeading subText={t('skSub')} text={t('sk')} />
 
             {/* The tools as one-colour wordmarks (icon and name), drifting slowly like a row of client
-                logos. Screen readers get the plain list; the moving copies are hidden from them.
+                logos; it can be dragged and flung. Screen readers get the plain list; the moving copies are hidden from them.
                 Under reduced motion the row stands still and wraps. */}
             <ul className="sr-only">
                 {skills.map(skill => <li key={skill.id}>{skill.tag}</li>)}
@@ -53,9 +135,7 @@ const Skills = memo(function Skills({ skillsRef }) {
                         {skills.map(skill => <Wordmark key={skill.id} skill={skill} />)}
                     </div>
                 ) : (
-                    <Marquee gradient={false} speed={40} pauseOnHover={true} delay={0} play={true} direction="left">
-                        {skills.map(skill => <Wordmark key={skill.id} skill={skill} className="mr-16 sm:mr-24" />)}
-                    </Marquee>
+                    <DragMarquee items={skills} />
                 )}
             </div>
         </div>

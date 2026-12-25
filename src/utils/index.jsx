@@ -42,18 +42,18 @@ const toolsLibrary = {
     icon: null,
     label: "Framer Motion"
   },
-  gsap: {
-    icon: null,
-    label: "GSAP"
-  },
-  aceternity: {
-    icon: null,
-    label: "Aceternity UI"
-  },
-  preline: {
-    icon: null,
-    label: "Preline UI"
-  },
+  // gsap: {
+  //   icon: null,
+  //   label: "GSAP"
+  // },
+  // aceternity: {
+  //   icon: null,
+  //   label: "Aceternity UI"
+  // },
+  // preline: {
+  //   icon: null,
+  //   label: "Preline UI"
+  // },
   javascript: {
     icon: <SiJavascript size={30}/>,
     label: "JavaScript"
@@ -66,26 +66,26 @@ const toolsLibrary = {
     icon: <FaNode size={30}/>,
     label: "Node.js"
   },
-  express: {
-    icon: <SiExpress size={30}/>,
-    label: "Express.js"
-  },
+  // express: {
+  //   icon: <SiExpress size={30}/>,
+  //   label: "Express.js"
+  // },
   fastapi: {
     icon: <SiFastapi size={30}/>,
     label: "FastAPI"
   },
-  django: {
-    icon: <SiDjango size={30}/>,
-    label: "Django"
-  },
-  php: {
-    icon: <FaPhp size={30}/>,
-    label: "PHP"
-  },
-  laravel: {
-    icon: <SiLaravel size={30}/>,
-    label: "Laravel"
-  },
+  // django: {
+  //   icon: <SiDjango size={30}/>,
+  //   label: "Django"
+  // },
+  // php: {
+  //   icon: <FaPhp size={30}/>,
+  //   label: "PHP"
+  // },
+  // laravel: {
+  //   icon: <SiLaravel size={30}/>,
+  //   label: "Laravel"
+  // },
   mongodb: {
     icon: <SiMongodb size={30}/>,
     label: "MongoDB"
@@ -94,18 +94,14 @@ const toolsLibrary = {
     icon: <SiMysql size={30}/>,
     label: "MySQL"
   },
-  mongoose: {
-    icon: <SiMongoose size={30}/>,
-    label: "Mongoose"
-  },
-  threejs: {
-    icon: <SiThreedotjs size={30}/>,
-    label: "Three.js"
-  },
-  electron: {
-    icon: <SiElectron size={30}/>,
-    label: "Electron.js"
-  },
+  // threejs: {
+  //   icon: <SiThreedotjs size={30}/>,
+  //   label: "Three.js"
+  // },
+  // electron: {
+  //   icon: <SiElectron size={30}/>,
+  //   label: "Electron.js"
+  // },
   reactNative: {
     icon: <FaReact size={30}/>,
     label: "React Native"
@@ -114,10 +110,6 @@ const toolsLibrary = {
     icon: <SiRedux size={30}/>,
     label: "Redux"
   },
-  reactHookForm: {
-    icon: <SiReacthookform size={30}/>,
-    label: "React Hook Form"
-  },
   i18next: {
     icon: <SiI18Next size={30}/>,
     label: "i18next"
@@ -125,10 +117,6 @@ const toolsLibrary = {
   emailjs: {
     icon: null,
     label: "EmailJS"
-  },
-  nodemailer: {
-    icon: <FaNode size={30}/>,
-    label: "Nodemailer"
   },
   swagger: {
     icon: <SiSwagger size={30}/>,
@@ -141,10 +129,6 @@ const toolsLibrary = {
   github: {
     icon: <SiGithub size={30}/>,
     label: "GitHub"
-  },
-  gitlab: {
-    icon: <SiGitlab size={30}/>,
-    label: "GitLab"
   },
   vercel: {
     icon: <SiVercel size={30}/>,
@@ -161,14 +145,6 @@ const toolsLibrary = {
   ovhCloud: {
     icon: <SiOvh size={30}/>,
     label: "OVH Cloud"
-  },
-  filezilla: {
-    icon: <SiFilezilla size={30}/>,
-    label: "FileZilla"
-  },
-  sass: {
-    icon: <SiSass size={30}/>,
-    label: "SASS"
   },
   playwright:{
     icon: null,
@@ -670,7 +646,6 @@ const realisations = [
     image: "",
   },
 ];
-
 
 const tests = [
   {
