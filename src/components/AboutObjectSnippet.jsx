@@ -72,6 +72,17 @@ const AboutObjectSnippet = memo(function AboutObjectSnippet() {
               <span className={CODE.str}>&apos;Cameroonian&apos;</span>
               <span className={CODE.punct}>,</span>
             </div>
+            <div>
+              <span className={`${ind1} mr-2 ${CODE.text}`}>role:</span>
+              <span className={CODE.str}>&apos;Software Engineer&apos;</span>
+              <span className={CODE.punct}>,</span>
+            </div>
+            <div>
+              <span className={`${ind1} mr-2 ${CODE.text}`}>nextRole:</span>
+              <span className={CODE.str}>&apos;AI Engineer&apos;</span>
+              <span className={`mr-2 ${CODE.punct}`}>,</span>
+              <span className={`${CODE.punct} italic`}>{"// in progress"}</span>
+            </div>
 
             <ListData data={languages} tag="languages" />
             <ListData data={skills} tag="skills" />

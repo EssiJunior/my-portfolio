@@ -1,12 +1,13 @@
 # Essi Junior
 
-> Essi Junior (full name NDANG ESSI Pierre Junior) is a full-stack web and mobile software developer and IT instructor based in Yaoundé, Cameroon. He has built web, mobile, desktop and backend software professionally since 2021, mainly with React, Next.js, React Native, Electron and FastAPI. He works in English and French.
+> Essi Junior (full name NDANG ESSI Pierre Junior) is a full-stack web and mobile software engineer and IT instructor based in Yaoundé, Cameroon, on the way to becoming an AI engineer. He has built web, mobile, desktop and backend software professionally since 2021, mainly with React, Next.js, React Native, Electron and FastAPI. He works in English and French.
 
 This file summarizes https://www.essijunior.com, his personal portfolio, for AI assistants and LLM-based search.
 
 ## Who he is
 
 - Role: full-stack developer (web and mobile), software engineer, IT instructor
+- Next: on the road to becoming an AI engineer (currently learning AI engineering)
 - Location: Yaoundé, Cameroon
 - Languages: English, French
 - Contact: dev@essijunior.com, or the form at https://www.essijunior.com/contact
@@ -68,4 +69,4 @@ The full list, with the stack of each project, is at https://www.essijunior.com/
 - LinkedIn: https://www.linkedin.com/in/essijunior/
 - X (Twitter): https://twitter.com/EssiJunior7
 
-Last updated: 2026-12-22
+Last updated: 2026-12-25

@@ -212,9 +212,6 @@ const services = [
     title: "IT instructor",
   },
   {
-    title: "Software Developer",
-  },
-  {
     title: "Software Engineer",
   },
 ];

@@ -77,6 +77,52 @@ Column.propTypes = {
   label: PropTypes.string,
 };
 
+// Where Essi is heading, drawn as a road in the hero's own line language: the stretch already
+// covered is solid (like the heavy rule), the road ahead dotted (like the column rules), and a
+// yellow marker shows where he is now. The solid stretch draws in once, with the headline.
+const ROAD_AT = "62%";
+
+const Road = ({ t }) => (
+  <div className="w-full max-w-[30rem] web:w-[clamp(18rem,24vw,22rem)]">
+    <p className="sr-only">{t("hr_road_sr")}</p>
+    <div aria-hidden="true">
+      <div className="flex items-end justify-between gap-6 font-plus_jakarta_sans text-[clamp(1.05rem,1.35vw,1.3rem)] font-bold leading-tight tracking-[-0.01em] text-[color:var(--hr-ink)]">
+        <span>{t("hr_road_from")}</span>
+        <span className="text-right">{t("hr_road_to")}</span>
+      </div>
+
+      <div className="relative mt-3 h-5">
+        {/* done: solid, from the first stop to the marker */}
+        <span
+          className={`absolute left-1.5 top-1/2 h-[3px] -translate-y-1/2 origin-left bg-[var(--hr-ink)] animate-hr-road ${HOLD}`}
+          style={{ width: `calc(${ROAD_AT} - .375rem)` }}
+        />
+        {/* ahead: dotted, from the marker to the last stop */}
+        <span
+          className="absolute right-2 top-1/2 -translate-y-1/2 border-t-[3px] border-dotted border-[color:var(--hr-ink)] opacity-70"
+          style={{ left: ROAD_AT }}
+        />
+        <span className="absolute left-0 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[var(--hr-ink)]" />
+        <span className="absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full border-[3px] border-[color:var(--hr-ink)] bg-[var(--hr-bg)]" />
+        {/* you are here */}
+        <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: ROAD_AT }}>
+          <span className={`relative block h-5 w-5 animate-hr-pop ${HOLD}`}>
+            <span className="absolute inset-0 rounded-full bg-[#FFDD4A] opacity-60 motion-safe:animate-ping [.ej-hold_&]:[animation-play-state:paused] motion-reduce:hidden" />
+            <span className="absolute inset-0 rounded-full border-[3px] border-[color:var(--hr-bg)] bg-[#FFDD4A]" />
+          </span>
+        </span>
+      </div>
+
+      <div className="mt-2 flex justify-between font-space_mono text-[13px] text-[color:var(--hr-soft)]">
+        <span>{t("hr_road_now")}</span>
+        <span>{t("hr_road_next")}</span>
+      </div>
+    </div>
+  </div>
+);
+
+Road.propTypes = { t: PropTypes.func.isRequired };
+
 const Hero = memo(function Hero() {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -169,7 +215,7 @@ const Hero = memo(function Hero() {
 
       <div aria-hidden="true" className="h-1.5 w-full bg-[var(--hr-ink)] web:h-2" />
 
-      <div className="flex flex-wrap items-end justify-start gap-x-8 gap-y-5 pt-4 web:pt-5">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-7 pt-4 web:pt-5">
         <h1 className="m-0 font-plus_jakarta_sans text-[clamp(2.5rem,5.6vw,6.75rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-[color:var(--hr-ink)]">
           <span className="block overflow-hidden pb-[.06em]">
             <span className={`block animate-ph-rise ${HOLD}`}>{t("hr_l1")}</span>
@@ -179,9 +225,12 @@ const Hero = memo(function Hero() {
           </span>
         </h1>
 
+        <div className="flex w-full flex-col items-start gap-7 pb-[clamp(.9rem,1.4vw,1.6rem)] web:w-auto">
+        <Road t={t} />
+
         <Link
           to="/contact"
-          className="group/cta mb-[.6em] inline-flex flex-none items-stretch bg-[var(--hr-cta)] !text-base !font-bold text-[color:var(--hr-cta-ink)] hover:!text-[color:var(--hr-cta-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFDD4A] web:!text-lg"
+          className="group/cta inline-flex flex-none items-stretch bg-[var(--hr-cta)] !text-base !font-bold text-[color:var(--hr-cta-ink)] hover:!text-[color:var(--hr-cta-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFDD4A] web:!text-lg"
         >
           <span className="flex items-center px-5 py-4 font-space_mono web:px-7 web:py-5">
             {/* One line tall and clipped: the word rolls out upward while its copy rolls in from below */}
@@ -202,6 +251,7 @@ const Hero = memo(function Hero() {
             <ArrowOutward className="transition-transform duration-300 group-hover/cta:rotate-45 motion-reduce:transition-none" />
           </span>
         </Link>
+        </div>
       </div>
     </section>
   );
