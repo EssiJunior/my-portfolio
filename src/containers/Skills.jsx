@@ -3,6 +3,8 @@ import { memo } from 'react'
 import { useTranslation } from "react-i18next";
 import Marquee from "react-fast-marquee";
 import { useTheme } from 'styled-components'
+import { useReducedMotion } from 'framer-motion'
+import PropTypes from 'prop-types'
 
 // CUSTOMIZED COMPONENTS
 import PrimaryHeading from '@/components/Headings/Primary';
@@ -14,9 +16,23 @@ import { themeProps } from "@/utils/prop-types";
 import { skills } from "@/utils/utilities";
 
 
+// One tool, set like a logo: its icon and name in a single colour, at one height.
+const Wordmark = ({ skill, className = '' }) => (
+    <span className={`flex items-center gap-3 whitespace-nowrap font-plus_jakarta_sans text-[clamp(1.05rem,1.4vw,1.3rem)] font-semibold tracking-[-0.01em] opacity-50 transition-opacity duration-300 hover:opacity-100 motion-reduce:transition-none [&_svg]:h-[1.35em] [&_svg]:w-[1.35em] ${className}`}>
+        {skill.icon}
+        {skill.tag}
+    </span>
+);
+
+Wordmark.propTypes = {
+    skill: PropTypes.shape({ icon: PropTypes.node, tag: PropTypes.string }).isRequired,
+    className: PropTypes.string,
+};
+
 const Skills = memo(function Skills({ skillsRef }) {
     const theme = useTheme()
     const {t} = useTranslation();
+    const reduce = useReducedMotion();
 
     return (
         <div id="skills" className={`relative z-50`} ref={skillsRef}>
@@ -25,37 +41,22 @@ const Skills = memo(function Skills({ skillsRef }) {
 
             <PrimaryHeading subText={t('skSub')} text={t('sk')} />
 
-            <div className="w-full my-12">
-                <Marquee
-                    gradient={false}
-                    speed={80}
-                    pauseOnHover={true}
-                    pauseOnClick={true}
-                    delay={0}
-                    play={true}
-                    direction="left"
-                >
-                    {skills.map(skill => (
-                        <div className="w-36 min-w-fit h-fit flex flex-col items-center justify-center transition-all duration-500 m-3 sm:m-5 rounded-lg group relative hover:scale-[1.15] cursor-pointer"
-                            key={skill.id}>
-                            <div className={`h-full w-full rounded-lg border border-[#16306B] ${theme.global.headingBox} shadow-none shadow-gray-50 group-hover:border-secondary transition-all duration-500`}>
-                                <div className="flex -translate-y-[1px] justify-center">
-                                    <div className="w-3/4">
-                                        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-secondary to-transparent" />
-                                    </div>
-                                </div>
-                                <div className="flex flex-col items-center justify-center gap-3 p-6">
-                                    <div className="h-8 sm:h-10">
-                                        {skill.icon}
-                                    </div>
-                                    <p className=" text-sm sm:text-lg">
-                                        {skill.tag}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </Marquee>
+            {/* The tools as one-colour wordmarks (icon and name), drifting slowly like a row of client
+                logos. Screen readers get the plain list; the moving copies are hidden from them.
+                Under reduced motion the row stands still and wraps. */}
+            <ul className="sr-only">
+                {skills.map(skill => <li key={skill.id}>{skill.tag}</li>)}
+            </ul>
+            <div className="my-16 w-full" aria-hidden="true" style={{ color: theme.colors.text }}>
+                {reduce ? (
+                    <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-16 gap-y-8 px-6">
+                        {skills.map(skill => <Wordmark key={skill.id} skill={skill} />)}
+                    </div>
+                ) : (
+                    <Marquee gradient={false} speed={40} pauseOnHover={true} delay={0} play={true} direction="left">
+                        {skills.map(skill => <Wordmark key={skill.id} skill={skill} className="mr-16 sm:mr-24" />)}
+                    </Marquee>
+                )}
             </div>
         </div>
     );
