@@ -22,10 +22,6 @@ export const lightTheme = {
     skills: {
         divider: 'via-secondary',
     },
-    contact: {
-        bg: 'contact-bloc',
-        bgPage: 'contact-bloc-contact',
-    },
     fontSize: '16px',
     tag: 'light',
     global: {
@@ -57,10 +53,6 @@ export const darkTheme = {
     },
     skills: {
         divider: 'via-primary',
-    },
-    contact: {
-        bg: 'contact-bloc-dark',
-        bgPage: 'contact-bloc-contact-dark',
     },
     fontSize: '16px',
     tag: 'dark',
